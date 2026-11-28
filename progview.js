@@ -46,10 +46,57 @@ ${arrow}
 ${f.ext&&!circ?`<text x="8" y="292" font-size="11" fill="var(--xD)">Ø barra ${n1(2*f.Rc)}</text>`:''}
 <text x="292" y="292" text-anchor="end" font-size="11" fill="var(--ac)">Fresa Ø${n1(f.Dt)}</text></g>`;
 }
+function dibDrill(){
+  const g=$('pfsvg');if(!g)return;g.setAttribute('viewBox','0 0 300 340');
+  let pts=[];try{pts=puntosGen()||[]}catch(e){pts=[]}
+  const op=$('go').value,Z=+$('gz').value||0,R=+$('gr').value||0,Q=+$('gq').value||0,Pk=+$('gk').value||0;
+  const nom={81:'Taladrado simple',83:'Taladrado picado',84:'Roscado rígido'}[op]||'';
+  let o=`<defs><marker id="dma" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker>
+<marker id="dmr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ac)"/></marker>
+<pattern id="dhat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="currentColor" stroke-width="1" opacity=".35"/></pattern></defs>`;
+  /* Vista en planta */
+  o+=`<rect x="4" y="4" width="292" height="186" rx="6" fill="none" stroke="currentColor" opacity=".15"/>`;
+  if(pts.length){
+    const xs=pts.map(p=>p[0]).concat([0]),ys=pts.map(p=>p[1]).concat([0]);
+    const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    const k=Math.min(240/Math.max(x1-x0,1e-6),128/Math.max(y1-y0,1e-6),40);
+    const T=(x,y)=>[+(150+(x-(x0+x1)/2)*k).toFixed(1),+(112-(y-(y0+y1)/2)*k).toFixed(1)];
+    const c0=T(0,0);
+    o+=`<path d="M${c0[0]-14},${c0[1]} H${c0[0]+14} M${c0[0]},${c0[1]-14} V${c0[1]+14}" stroke="currentColor" stroke-width="1.2"/><text x="${c0[0]+5}" y="${c0[1]+14}" font-size="10" font-weight="700" fill="currentColor">X0 Y0</text>`;
+    const tp=pts.map(p=>T(p[0],p[1]));
+    o+=`<polyline points="${tp.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--ac)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".8"/>`;
+    const num=tp.length<=40;
+    tp.forEach((p,i)=>{o+=`<circle cx="${p[0]}" cy="${p[1]}" r="${i?5:6.5}" fill="${i?'var(--card)':'var(--ac)'}" stroke="var(--ac)" stroke-width="2"/>`;
+      if(num)o+=`<text x="${p[0]+7}" y="${p[1]-6}" font-size="10" font-weight="800" fill="currentColor">${i+1}</text>`});
+    o+=`<text x="10" y="20" font-size="12" font-weight="800" fill="var(--ac)">${pts.length} agujero${pts.length>1?'s':''} · ${nom}</text>`;
+  }else o+=`<text x="150" y="100" text-anchor="middle" font-size="12" fill="currentColor">Sin puntos</text>`;
+  /* Corte del agujero */
+  const ys=246,yr=228,yb=320,cx=110,hw=13,dz=Math.abs(Z);
+  o+=`<text x="10" y="212" font-size="11" font-weight="800" fill="currentColor">Corte del agujero</text>`;
+  o+=`<rect x="30" y="${ys}" width="160" height="${yb-ys+16}" fill="url(#dhat)" stroke="none"/><line x1="30" y1="${ys}" x2="190" y2="${ys}" stroke="currentColor" stroke-width="2"/>`;
+  const tipH=op==='84'?0:hw*Math.tan(31*Math.PI/180);
+  if(op==='84'){const n=9,st=(yb-ys)/n;let L=`M${cx-hw},${ys}`,Rr=`M${cx+hw},${ys}`;
+    for(let i=0;i<n;i++){const y=ys+i*st;L+=` L${cx-hw-4},${y+st/2} L${cx-hw},${y+st}`;Rr+=` L${cx+hw+4},${y+st/2} L${cx+hw},${y+st}`}
+    o+=`<path d="M${cx-hw-4},${ys} V${yb} H${cx+hw+4} V${ys}Z" fill="var(--card)"/><path d="${L} M${cx-hw},${yb} H${cx+hw} ${Rr}" fill="none" stroke="var(--ac)" stroke-width="1.8"/>`;}
+  else o+=`<path d="M${cx-hw},${ys} V${yb-tipH} L${cx},${yb} L${cx+hw},${yb-tipH} V${ys}Z" fill="var(--card)" stroke="var(--ac)" stroke-width="1.8"/>`;
+  if(op==='83'&&Q>0&&dz>0){const n=Math.min(Math.ceil(dz/Q),12);for(let i=1;i<n;i++){const y=ys+(yb-tipH-ys)*Math.min(i*Q/dz,1);o+=`<line x1="${cx-hw+2}" y1="${y}" x2="${cx+hw-2}" y2="${y}" stroke="var(--ac)" stroke-width="1" stroke-dasharray="3 2"/>`}}
+  o+=`<line x1="${cx}" y1="${yr-10}" x2="${cx}" y2="${yb+8}" stroke="currentColor" stroke-width=".6" stroke-dasharray="8 3 2 3" opacity=".6"/>`;
+  o+=`<line x1="30" y1="${yr}" x2="190" y2="${yr}" stroke="var(--xD)" stroke-width="1.2" stroke-dasharray="5 3"/>`;
+  o+=`<line x1="60" y1="${ys}" x2="60" y2="${yb}" stroke="currentColor" stroke-width="1" marker-start="url(#dma)" marker-end="url(#dma)"/>`;
+  o+=`<path d="M${cx+hw+22},${yr+2} V${yb-2}" stroke="var(--ac)" stroke-width="1.6" marker-end="url(#dmr)"/>`;
+  const f=v=>String(+(+v).toFixed(3)).replace('.',',');
+  o+=`<g font-size="11" font-weight="800"><text x="196" y="${yr+4}" fill="var(--xD)">R ${f(R)}</text><text x="196" y="${ys+4}" fill="currentColor">Z0 superficie</text>`
+    +`<text transform="translate(55,${(ys+yb)/2}) rotate(-90)" text-anchor="middle" fill="currentColor">Z ${f(Z)}</text>`
+    +(op==='83'?`<text x="196" y="${(ys+yb)/2+4}" fill="var(--ac)">Q ${f(Q)}</text>`:op==='84'?`<text x="196" y="${(ys+yb)/2+4}" fill="var(--ac)">Paso ${f(Pk)}</text>`:'')
+    +`<text x="196" y="${yb+4}" fill="currentColor">Fondo</text></g>`;
+  g.innerHTML=o;
+}
 window.progView=function(fig){
   const v=$('gview');if(v)v.innerHTML=$('gout').value.split('\n').map(linea).join('\n');
-  const w=$('gfig');if(w)w.style.display=fig?'':'none';
-  if(fig)dibFig();
+  const w=$('gfig');if(w)w.style.display='';
+  const nt=$('gfnote'),g=$('pfsvg');
+  if(fig){if(g)g.setAttribute('viewBox','0 0 300 300');dibFig();if(nt)nt.textContent='Vista desde arriba (X derecha, Y arriba). Zona naranja: lo que barre la fresa; línea discontinua azul: Ø de barra; flecha: sentido del recorrido.'}
+  else{dibDrill();if(nt)nt.textContent='Arriba: los agujeros vistos desde arriba, numerados en el orden en que se mecanizan (el 1 relleno es el primero). Abajo: corte de un agujero con el plano R, la profundidad Z y el ciclo. Esquema, no a escala.'}
 };
 progView(['hx','sq','rc','cr'].includes($('go').value));
 })();
