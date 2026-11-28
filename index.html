@@ -124,7 +124,7 @@ main{padding-bottom:110px}
 #vpan .vx{position:absolute;right:8px;top:4px;border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer}
 @media print{#mic,#vpan{display:none!important}}
 @media print{
- header{color:#000!important;background:#fff!important;border-bottom:2px solid #000!important}
+ header{color:#000!important;background:#fff!important;border-bottom:2px solid #000!important}#ayb,#ayp{display:none!important}
  nav,.printbar,button{display:none!important}
  section{display:none!important}section.on{display:block!important;border:0!important}
  .printonly{display:block;margin:8px 0;font-size:14px}
@@ -753,6 +753,7 @@ rejilla();hPinta();trig();tol();arco();
 <script src="conv.js"></script>
 <script src="sci.js"></script>
 <script src="voz.js"></script>
+<script src="ayuda.js"></script>
 
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
