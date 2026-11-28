@@ -1,33 +1,96 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#d9480f">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="theme-color" content="#d9480f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Calculadora CNC Pro</title>
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--tx:#1d2330;--mut:#5d6677;--ac:#d9480f;--acx:#fff;--bd:#d5d9e0;--ok:#d9480f}
-@media (prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1e232c;--tx:#e8ebf0;--mut:#98a1b2;--ac:#ff922b;--acx:#1d1200;--bd:#323947;--ok:#ffa94d}}
+:root{--cH:#f5c400;--cW:#2f9e44;--cR:#1971c2;--cL:#ff8800;--cA:#d00000;--tA:#d00000;--tCA:#2f9e44;--tCO:#1971c2;--tH:#ff8800;--tB:#f5c400}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tA:#ff4d4d;--tCA:#51cf66;--tCO:#4dabf7;--tH:#ffa53d;--tB:#ffe03d}}
+:root[data-theme="dark"]{--tA:#ff4d4d;--tCA:#51cf66;--tCO:#4dabf7;--tH:#ffa53d;--tB:#ffe03d}
+#t11 .tA,#t11 b.tA{color:var(--tA)}#t11 .tCA,#t11 b.tCA{color:var(--tCA)}#t11 .tCO,#t11 b.tCO{color:var(--tCO)}#t11 .tH,#t11 b.tH{color:var(--tH)}#t11 .tB,#t11 .res span.tB{color:var(--tB);font-weight:700}
+#t11 .res span b,#t11 .note b,#t11 label b{display:inline;font-size:inherit;font-weight:800}
+#t11 .res span{color:var(--tx)}
+#t11 .res div[data-k=A]{border-left-color:var(--tA)}#t11 .res div[data-k=CA]{border-left-color:var(--tCA)}#t11 .res div[data-k=CO]{border-left-color:var(--tCO)}#t11 .res div[data-k=H]{border-left-color:var(--tH)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cH:#ffe03d;--cW:#51cf66;--cR:#4dabf7;--cL:#ffa53d;--cA:#ff4d4d}}
+:root[data-theme="dark"]{--cH:#ffe03d;--cW:#51cf66;--cR:#4dabf7;--cL:#ffa53d;--cA:#ff4d4d}
+.cH,#t13 b.cH{color:var(--cH)}.cW,#t13 b.cW{color:var(--cW)}.cR,#t13 b.cR{color:var(--cR)}.cL,#t13 b.cL{color:var(--cL)}.cA,#t13 b.cA{color:var(--cA)}
+:root{--xH:#2f9e44;--xS:#d00000;--xD:#1971c2;--xA:#ff8800;--xP:#f5c400}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--xH:#51cf66;--xS:#ff4d4d;--xD:#4dabf7;--xA:#ffa53d;--xP:#ffe03d}}
+:root[data-theme="dark"]{--xH:#51cf66;--xS:#ff4d4d;--xD:#4dabf7;--xA:#ffa53d;--xP:#ffe03d}
+#t14 .xH,#t14 b.xH{color:var(--xH)}#t14 .xS,#t14 b.xS{color:var(--xS)}#t14 .xD,#t14 b.xD{color:var(--xD)}
+#t14 label.lk{font-size:16px;font-weight:700;color:var(--tx)}#t14 select{font-weight:700}
+#t14 .res span{font-size:13px;color:var(--tx)}#t14 .res span b,#t14 .note b,#t14 label b{display:inline;font-size:inherit;font-weight:800}
+#t14 .res div[data-k=H]{border-left-color:var(--xH)}#t14 .res div[data-k=S]{border-left-color:var(--xS)}#t14 .res div[data-k=D]{border-left-color:var(--xD)}#t14 .res div[data-k=A]{border-left-color:var(--xA)}#t14 .res div[data-k=P]{border-left-color:var(--xP)}
+:root{--bS:#d00000;--bA:#ff8800;--bB:#2f9e44;--bD:#1971c2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bS:#ff4d4d;--bA:#ffa53d;--bB:#51cf66;--bD:#4dabf7}}
+:root[data-theme="dark"]{--bS:#ff4d4d;--bA:#ffa53d;--bB:#51cf66;--bD:#4dabf7}
+#t15 b.bS{color:var(--bS)}#t15 b.bA{color:var(--bA)}#t15 b.bB{color:var(--bB)}#t15 b.bD{color:var(--bD)}
+#t15 label.lk{font-size:16px;font-weight:700;color:var(--tx)}#t15 select{font-weight:700}
+#t15 .res span{font-size:13px;color:var(--tx)}#t15 .res span b,#t15 .note b,#t15 label b{display:inline;font-size:inherit;font-weight:800}
+#t15 .res div[data-k=D]{border-left-color:var(--bD)}#t15 .res div[data-k=A]{border-left-color:var(--xA)}#t15 .res div[data-k=P]{border-left-color:var(--bB)}
+#t14 b.bA{color:var(--bA)}#t14 b.bB{color:var(--bB)}
+#t14 .res div[data-k=Ar]{border-left-color:var(--xA)}#t14 .res div[data-k=E]{border-left-color:var(--xP)}#t14 .res div[data-k=A]{border-left-color:var(--bA)}#t14 .res div[data-k=B]{border-left-color:var(--bB)}
+#t12 .tolv{grid-column:1/-1;display:flex;flex-direction:column;gap:2px}
+#t12 .tolc{font-size:13px;color:var(--mut);font-weight:700}
+#t12 .tolr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#t12 .tolr>b{display:inline;font-size:30px;color:var(--tx);font-weight:800}
+#t12 .tolp{font-size:58px;font-weight:200;line-height:1;color:var(--mut)}
+#t12 .tols{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+#t12 .tols b{display:block;font-size:24px;color:var(--ok);font-variant-numeric:tabular-nums}
+#t12 .toll{font-size:13px;color:var(--tx)}#t12 .toll b{display:inline;font-size:inherit;color:inherit;font-weight:700}
+.cvh{margin:20px 0 8px;font-size:17px;border-top:1px solid var(--bd);padding-top:14px}
+.scw{max-width:640px}
+#scx{font:600 26px/1.3 ui-monospace,Consolas,monospace;padding:14px;text-align:right}
+.scr{text-align:right;font:800 32px/1.2 system-ui;color:var(--ok);min-height:40px}
+.sck{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sck button{height:58px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:700 19px system-ui;cursor:pointer}
+.sck button:active{transform:scale(.96)}
+.sck .scn{background:var(--card);font-size:26px;font-weight:700}
+.sck .sco{background:var(--card);color:var(--ac);font-size:28px;font-weight:800}
+.sck .scc{color:#d00000;font-weight:800;font-size:22px}
+.sck .sce{background:var(--ac);color:var(--acx);border-color:var(--ac);font-size:30px;font-weight:800}
+.sck .scm{font-size:15px;font-weight:800;color:var(--ac)}
+.sck .scmb{background:var(--bg);color:var(--tx);font-size:16px;font-weight:800;height:46px}
+.sck.normal .scs{display:none}
+.sch{margin-top:10px;font:16px ui-monospace,Consolas,monospace;color:var(--mut)}
+.sch div{padding:4px;border-bottom:1px dashed var(--bd);cursor:pointer;text-align:right}
+.scmode{display:inline-flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.scmode button{padding:10px 20px;border:0;background:var(--bg);color:var(--tx);font:700 17px system-ui;cursor:pointer}
+.scmode button.on{background:var(--ac);color:var(--acx)}
+.scr2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 2px 10px}
+.scmem{font:800 15px system-ui;color:#fff;background:#1971c2;border-radius:6px;padding:4px 10px}
+.pgw{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.gview{margin:12px 0 0;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:13.5px/1.5 ui-monospace,Consolas,monospace;max-height:520px;overflow:auto;white-space:pre;flex:1 1 320px;min-width:0}
+.gfig{flex:1 1 260px;max-width:400px;margin-top:12px}.gfig svg{max-width:100%}
+.gview .cX{color:#d00000;font-weight:700}.gview .cY{color:#2f9e44;font-weight:700}.gview .cZ{color:#1971c2;font-weight:700}.gview .cF{color:#e67700;font-weight:700}.gview .cS{color:#b8860b;font-weight:700}.gview .cT{color:#8f5a00;font-weight:700}.gview .cM{color:#d6336c;font-weight:700}.gview .cG{color:#7048e8;font-weight:700}.gview .cD{color:#0c8599;font-weight:700}.gview .cQ{color:#5c7cfa;font-weight:700}.gview .cN{color:var(--mut)}.gview .cC{color:var(--mut);font-style:italic}.gview .cK{font-weight:800}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gview .cX{color:#ff6b6b}:root:not([data-theme="light"]) .gview .cY{color:#69db7c}:root:not([data-theme="light"]) .gview .cZ{color:#74c0fc}:root:not([data-theme="light"]) .gview .cF{color:#ffa94d}:root:not([data-theme="light"]) .gview .cS{color:#ffd43b}:root:not([data-theme="light"]) .gview .cT{color:#e0a96d}:root:not([data-theme="light"]) .gview .cM{color:#f783ac}:root:not([data-theme="light"]) .gview .cG{color:#b197fc}:root:not([data-theme="light"]) .gview .cD{color:#66d9e8}:root:not([data-theme="light"]) .gview .cQ{color:#91a7ff}}
+:root[data-theme="dark"] .gview .cX{color:#ff6b6b}:root[data-theme="dark"] .gview .cY{color:#69db7c}:root[data-theme="dark"] .gview .cZ{color:#74c0fc}:root[data-theme="dark"] .gview .cF{color:#ffa94d}:root[data-theme="dark"] .gview .cS{color:#ffd43b}:root[data-theme="dark"] .gview .cT{color:#e0a96d}:root[data-theme="dark"] .gview .cM{color:#f783ac}:root[data-theme="dark"] .gview .cG{color:#b197fc}:root[data-theme="dark"] .gview .cD{color:#66d9e8}:root[data-theme="dark"] .gview .cQ{color:#91a7ff}
+html body{background-image:url("bg-claro.svg");background-size:640px 640px;background-attachment:fixed}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background-image:url("bg-oscuro.svg")}}
+:root[data-theme="dark"] body{background-image:url("bg-oscuro.svg")}
+@media print{body{background-image:none!important}}
+#t13 label.lk{font-size:16px;font-weight:700;color:var(--tx)}
+#t13 select{font-weight:700}
+#t13 .res div[data-k=H]{border-left-color:var(--cH)}#t13 .res div[data-k=W]{border-left-color:var(--cW)}#t13 .res div[data-k=R]{border-left-color:var(--cR)}#t13 .res div[data-k=L]{border-left-color:var(--cL)}#t13 .res div[data-k=A]{border-left-color:var(--cA)}
+#t13 .res span{font-size:13px;color:var(--tx)}#t13 .res span b,#t13 .note b{display:inline;font-size:inherit;font-weight:800}
+:root{--bg:#f4f5f7;--card:#fff;--tx:#0a0d14;--mut:#2f3644;--ac:#d9480f;--acx:#fff;--bd:#d5d9e0;--ok:#d9480f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1e232c;--tx:#fbfcfd;--mut:#c3cad6;--ac:#ff922b;--acx:#1d1200;--bd:#323947;--ok:#ffa94d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171d;--card:#1e232c;--tx:#fbfcfd;--mut:#c3cad6;--ac:#ff922b;--acx:#1d1200;--bd:#323947;--ok:#ffa94d;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,Arial,sans-serif}
-header{padding:14px 16px;background:var(--ac);color:var(--acx);border-bottom:4px solid var(--tx)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:14px max(16px,env(safe-area-inset-left,0px));background:var(--ac);color:var(--acx);border-bottom:4px solid var(--tx)}
 header h1{margin:0;font-size:22px;letter-spacing:.5px}
-nav{display:flex;gap:6px;padding:10px 16px 0;flex-wrap:wrap}
+nav{display:flex;gap:6px;padding:10px 0 0;flex-wrap:wrap;max-width:1000px;margin:0 auto}
 nav button{padding:10px 16px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px 8px 0 0;font-size:15px;cursor:pointer}
 nav button.on{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:700}
-main{padding:0 16px 24px;max-width:1000px;margin:0 auto}
+main{padding:0 0 24px;max-width:1000px;margin:0 auto}
 section{display:none;background:var(--card);border:1px solid var(--bd);border-radius:0 8px 8px 8px;padding:16px}
 section.on{display:block}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:3px}
 input,select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font-size:16px}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
 .res div{background:var(--bg);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:8px;padding:10px}
 .res b{display:block;font-size:22px;color:var(--ok)}
 .res span{font-size:12px;color:var(--mut)}
+td,th,.wrap>*{min-width:0}
 table{border-collapse:collapse;width:100%;margin-top:12px;font-variant-numeric:tabular-nums}
 th,td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:right}
 th{color:var(--mut);font-size:13px}
@@ -46,9 +109,10 @@ main{padding-bottom:110px}
 #mic svg{width:32px;height:32px;max-width:none;background:none;border:0;border-radius:0}
 #mic.rec{background:#e03131;color:#fff;animation:vpul 1s infinite}
 @keyframes vpul{0%{box-shadow:0 0 0 0 rgba(224,49,49,.6)}100%{box-shadow:0 0 0 18px rgba(224,49,49,0)}}
+@media (prefers-reduced-motion:reduce){#mic.rec{animation:none}}
 #vpan{position:fixed;left:10px;right:10px;bottom:92px;max-width:540px;margin:0 auto;background:var(--card);color:var(--tx);border:2px solid var(--ac);border-radius:10px;padding:12px 14px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.35);display:none;max-height:60vh;overflow:auto}
 #vpan.on{display:block}
-#vtx{font-size:15px;margin-bottom:6px}
+#vtx{font-size:15px;margin-bottom:6px;padding-right:20px}
 #vls{margin:6px 0;padding-left:18px;font-size:15px}
 #vls li{margin:3px 0}
 #vls b{color:var(--ok)}
@@ -68,20 +132,21 @@ main{padding-bottom:110px}
  .res div,input,select{border-color:#999!important}
 }
 </style>
-</head>
-<body>
+
 <header><h1>Calculadora CNC Pro</h1></header>
 <nav>
 <button class="on" data-t="t1">Patrón circular</button>
-<button data-t="t2">RPM y avance</button>
-<button data-t="t3">Roscado</button>
-<button data-t="t5">mm / pulgada</button>
-<button data-t="t11">Trigonometría</button>
-<button data-t="t12">Tolerancias</button>
-<button data-t="t13">Arcos</button>
 <button data-t="t7">Patrón rectangular</button>
+<button data-t="t11">Trigonometría</button>
+<button data-t="t13">Arcos</button>
+<button data-t="t14">Hexágono / Cuadrado</button>
+<button data-t="t3">Roscado</button>
+<button data-t="t12">Tolerancias</button>
 <button data-t="t6">Programa CNC</button>
 <button data-t="t10">Herramientas</button>
+<button data-t="t2">RPM y avance</button>
+<button data-t="t5">Conversiones</button>
+<button data-t="t16">Calculadora</button>
 </nav>
 <main>
 <div class="printbar"><input id="pnom" placeholder="Nombre de la pieza o trabajo (para la ficha impresa)"><button class="act" id="pprint">Imprimir / PDF</button></div>
@@ -126,7 +191,6 @@ main{padding-bottom:110px}
 <div class="grid">
 <div><label>Serie de rosca</label><select id="ser"></select></div>
 <div><label>Medida</label><select id="med"></select></div>
-<div><label>Vc del macho (m/min)</label><input id="rvc" type="number" step="any" value="10"></div>
 <div><label>Longitud de rosca (mm)</label><input id="rlen" type="number" step="any" value="15"></div>
 </div>
 <div class="res">
@@ -135,46 +199,93 @@ main{padding-bottom:110px}
 <div><b id="rB">–</b><span>Broca previa (mm)</span></div>
 <div><b id="rBt">–</b><span>Ø teórico D − paso (mm)</span></div>
 <div><b id="rH">–</b><span>Profundidad de filete (mm)</span></div>
-<div><b id="rRS">–</b><span>S (rpm)</span></div>
-<div><b id="rRF">–</b><span>F sincronizado (mm/min) = S × paso</span></div>
+<div><b id="rAng">–</b><span>Ángulo de rosca (°)</span></div>
 <div><b id="rRZ">–</b><span>Profundidad agujero mín. (mm)</span></div>
 </div>
-<p class="note">NPT: Ø nominal = diámetro exterior del tubo (en la boca de la rosca cónica) y broca previa para macho cónico NPT con 1:16; en NPT la altura de filete es 0,8 × paso; para roscar con macho cónico la profundidad de agujero y la cota Z dependen del macho. Broca previa: valor comercial habitual para la serie gruesa, gas y NPT; en el resto, el teórico redondeado. Profundidad mínima = longitud de rosca + 2 pasos. Orientativo: comprueba con tu tabla de taller.</p>
+<div style="margin-top:14px"><svg id="rsvg" viewBox="0 0 360 225" style="max-width:560px"></svg></div>
+<p class="note">Esquema de referencia, no a escala: las cotas muestran los valores de la rosca elegida.</p>
+<p class="note">NPT: Ø nominal = diámetro exterior del tubo (en la boca de la rosca cónica) y broca previa para macho cónico NPT con 1:16; en NPT la altura de filete es 0,8 × paso; para roscar con macho cónico la profundidad de agujero y la cota Z dependen del macho. Gas BSP (G, cilíndrica, ISO 228), BSW y BSF (perfil Whitworth 55°): altura de filete 0,64 × paso. Broca previa: valor comercial habitual para la serie gruesa, gas hasta G 2 y NPT hasta 4"; en gas desde G 2 1/4 y NPT desde 5", diámetro interior redondeado a 0,5 mm (en esas medidas lo normal es mandrinar o roscar a peine); en el resto, el teórico redondeado. Profundidad mínima = longitud de rosca + 2 pasos. Orientativo: comprueba con tu tabla de taller.</p>
 </section>
 
 
 <section id="t5">
+<h3 class="cvh" style="border:0;margin-top:0;padding-top:0">Longitud</h3>
 <div class="grid">
-<div><label>Milímetros</label><input id="cmm" type="number" step="any" value="25.4"></div>
-<div><label>Pulgadas</label><input id="cin" type="number" step="any" value="1"></div>
-<div><label>mm/min</label><input id="cfm" type="number" step="any" value="1000"></div>
-<div><label>IPM (pulgadas/min)</label><input id="cfi" type="number" step="any" value="39.3701"></div>
-<div><label>m/min</label><input id="cvm" type="number" step="any" value="100"></div>
-<div><label>SFM (pies/min)</label><input id="cvf" type="number" step="any" value="328.084"></div>
-<div><label>Paso en hilos por pulgada (TPI)</label><input id="ctp" type="number" step="any" value="20"></div>
-<div><label>Paso en mm</label><input id="cpm" type="number" step="any" value="1.27"></div>
+<div><label>Milímetros</label><input id="cmm" type="number" step="any" value="304.8"></div>
+<div><label>Pulgadas</label><input id="cin" type="number" step="any" value="12"></div>
+<div><label>Pies</label><input id="cft" type="number" step="any" value="1"></div>
 </div>
+<h3 class="cvh">Avance y velocidad de corte</h3>
+<div class="grid">
+<div><label>Avance mm/min</label><input id="cfm" type="number" step="any" value="1000"></div>
+<div><label>Avance IPM (pulgadas/min)</label><input id="cfi" type="number" step="any"></div>
+<div><label>Avance mm/vuelta</label><input id="cfr" type="number" step="any" value="0.2"></div>
+<div><label>Avance IPR (pulgadas/vuelta)</label><input id="cfp" type="number" step="any"></div>
+<div><label>Vc m/min</label><input id="cvm" type="number" step="any" value="100"></div>
+<div><label>Vc SFM (pies/min)</label><input id="cvf" type="number" step="any"></div>
+</div>
+<h3 class="cvh">De velocidad de corte (m/min) a avance</h3>
+<div class="grid">
+<div><label>Vc (m/min)</label><input id="kvc" type="number" step="any" value="150"></div>
+<div><label>Ø herramienta o pieza (mm)</label><input id="kd" type="number" step="any" value="10"></div>
+<div><label>Avance por vuelta (mm/v)</label><input id="kf" type="number" step="any" value="0.1"></div>
+</div>
+<div class="res"><div><b id="kS">–</b><span>S (rpm) = 1000 × Vc / (π × Ø)</span></div><div><b id="kF">–</b><span>F (mm/min) = S × avance por vuelta</span></div></div>
+<p class="note">En fresado, avance por vuelta = fz × nº de dientes (por ejemplo 0,05 × 4 = 0,2 mm/v).</p>
+<h3 class="cvh">Ángulos</h3>
+<div class="grid">
+<div><label>Grados decimales (°)</label><input id="adg" type="number" step="any" value="22.5"></div>
+<div><label>Grados (°)</label><input id="ag" type="number" step="1"></div>
+<div><label>Minutos (′)</label><input id="am" type="number" step="1"></div>
+<div><label>Segundos (″)</label><input id="as" type="number" step="any"></div>
+</div>
+<h3 class="cvh">Rugosidad</h3>
+<div class="grid">
+<div><label>Ra (µm)</label><input id="rra" type="number" step="any" value="1.6"></div>
+<div><label>Clase N</label><select id="rn"></select></div>
+</div>
+<div class="res"><div><b id="rrz">–</b><span>Rz aproximado (µm) ≈ 4 a 7 × Ra</span></div><div><b id="rui">–</b><span>Ra en µin (micropulgadas)</span></div><div style="grid-column:1/-1"><b id="rac" style="font-size:17px">–</b><span>Acabado típico</span></div></div>
+<h3 class="cvh">Dureza (acero, aproximada)</h3>
+<div class="grid">
+<div><label>Escala de partida</label><select id="dsc"><option value="HRC">HRC</option><option value="HB">HB</option><option value="HV">HV</option></select></div>
+<div><label>Valor</label><input id="dzv" type="number" step="any" value="45"></div>
+</div>
+<p class="note" id="derr" style="color:var(--ac)"></p>
+<div class="res"><div><b id="dHRC">–</b><span>HRC</span></div><div><b id="dHB">–</b><span>HB</span></div><div><b id="dHV">–</b><span>HV</span></div><div><b id="dRm">–</b><span>Resistencia Rm aprox. (N/mm²)</span></div></div>
+<p class="note">Equivalencias orientativas para aceros (tablas tipo ISO 18265 / ASTM E140). HB por encima de unos 500 no es fiable; Rm ≈ 3,2 × HV. La Rz depende del proceso: es una estimación.</p>
 </section>
 
 <section id="t6">
 <div class="grid">
 <div><label>Control</label><select id="gc"><option value="hh">Heidenhain</option><option value="fa">Fanuc</option><option value="fg">Fagor</option></select></div>
-<div><label>Operación</label><select id="go"><option value="81">Taladrado simple</option><option value="83">Taladrado picado</option><option value="84">Roscado rígido</option></select></div>
-<div><label>Puntos</label><select id="gp"><option value="pat">Patrón circular (pestaña 1)</option><option value="grid">Patrón rectangular (pestaña)</option><option value="man">Lista manual</option></select></div>
+<div><label>Operación</label><select id="go"><option value="81">Taladrado simple</option><option value="83">Taladrado picado</option><option value="84">Roscado rígido</option><option value="hx">Fresado hexágono</option><option value="sq">Fresado cuadrado</option><option value="rc">Fresado rectángulo</option><option value="cr">Fresado círculo</option></select></div>
+<div class="g-nohx"><label>Puntos</label><select id="gp"><option value="pat">Patrón circular (pestaña 1)</option><option value="grid">Patrón rectangular (pestaña)</option><option value="man">Lista manual</option></select></div>
 <div><label>Nombre / nº programa</label><input id="gn" value="1000"></div>
 <div><label>Nº herramienta</label><input id="gt" type="number" value="1"></div>
 <div><label>Profundidad Z (negativa)</label><input id="gz" type="number" step="any" value="-20"></div>
 <div><label>Plano de aproximación R / distancia seg.</label><input id="gr" type="number" step="any" value="2"></div>
 <div><label>Z de seguridad (altura libre)</label><input id="gs" type="number" step="any" value="100"></div>
 <div><label>S (rpm)</label><input id="gS" type="number" step="any" value="1000"></div>
-<div><label>F taladrado (mm/min)</label><input id="gF" type="number" step="any" value="150"></div>
-<div><label>Picado Q (mm)</label><input id="gq" type="number" step="any" value="5"></div>
-<div><label>Paso de rosca (mm)</label><input id="gk" type="number" step="any" value="1.25"></div>
+<div><label>F avance (mm/min)</label><input id="gF" type="number" step="any" value="150"></div>
+<div class="g-nohx"><label>Picado Q (mm)</label><input id="gq" type="number" step="any" value="5"></div>
+<div class="g-nohx"><label>Paso de rosca (mm)</label><input id="gk" type="number" step="any" value="1.25"></div>
+</div>
+<div id="ghw" class="grid" style="display:none;margin-top:12px">
+<div><label>Contorno</label><select id="ghIO"><option value="ext">Exterior</option><option value="int">Interior</option></select></div>
+<div><label id="ghHl">Entre caras H (mm)</label><input id="ghH" type="number" step="any" value="24"></div>
+<div id="ghBw" style="display:none"><label>Alto B en Y (mm)</label><input id="ghB" type="number" step="any" value="10"></div>
+<div><label>Ø fresa (mm)</label><input id="ghD" type="number" step="any" value="10"></div>
+<div><label>Paso Z máx. por pasada (mm)</label><input id="ghP" type="number" step="any" value="3"></div>
+<div><label>Centro X</label><input id="ghX" type="number" step="any" value="0"></div>
+<div><label>Centro Y</label><input id="ghY" type="number" step="any" value="0"></div>
+<div><label>Ángulo de giro (°)</label><input id="ghA" type="number" step="any" value="0"></div>
+<div><label>F penetración Z (mm/min)</label><input id="ghFz" type="number" step="any" value="200"></div>
 </div>
 <div id="gmw" style="display:none;margin-top:12px"><label>Puntos X,Y (uno por línea)</label><textarea id="gm" rows="4" style="width:100%;padding:9px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:14px monospace">10,10
 40,10
 40,40</textarea></div>
-<textarea id="gout" rows="22" readonly style="width:100%;margin-top:12px;padding:9px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:13px/1.35 monospace"></textarea>
+<textarea id="gout" rows="22" readonly hidden style="width:100%;margin-top:12px;padding:9px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:13px/1.35 monospace"></textarea>
+<div class="pgw"><pre id="gview" class="gview"></pre><div id="gfig" class="gfig" style="display:none"><svg id="pfsvg" viewBox="0 0 300 300"></svg><p class="note">Vista desde arriba (X derecha, Y arriba). Zona naranja: lo que barre la fresa; línea discontinua azul: Ø de barra; flecha: sentido del recorrido.</p></div></div>
 <button class="act" id="gcp">Copiar</button> <button class="act" id="gdl">Descargar</button>
 <p class="note"><b>Plantilla, no un programa listo para máquina.</b> Revísalo, ajusta cabezal, sistema de coordenadas, correctores y sintaxis de tu control, y simúlalo antes de ejecutar. La sintaxis de Fagor es la menos contrastada: verifícala con el manual de tu modelo. En roscado el avance se calcula como S × paso.</p>
 </section>
@@ -221,13 +332,13 @@ main{padding-bottom:110px}
 <p class="note" id="gerr" style="color:var(--ac)"></p>
 <div class="wrap"><div><svg id="gsvg" viewBox="0 0 300 190" style="max-width:100%"></svg></div>
 <div class="res" style="margin-top:0">
-<div><b id="gA">–</b><span>Ángulo α · <span id="gB"></span></span></div>
-<div><b id="gCA">–</b><span>Cateto adyacente (CA) mm</span></div>
-<div><b id="gCO">–</b><span>Cateto opuesto (CO) mm</span></div>
-<div><b id="gH">–</b><span>Hipotenusa (H) mm</span></div>
+<div data-k="A"><b id="gA">–</b><span>Ángulo <b class="tA">α</b> · <span id="gB" class="tB"></span></span></div>
+<div data-k="CA"><b id="gCA">–</b><span>Cateto adyacente (<b class="tCA">CA</b>) mm</span></div>
+<div data-k="CO"><b id="gCO">–</b><span>Cateto opuesto (<b class="tCO">CO</b>) mm</span></div>
+<div data-k="H"><b id="gH">–</b><span>Hipotenusa (<b class="tH">H</b>) mm</span></div>
 </div></div>
 <p class="note" id="gtr"></p>
-<p class="note">Ángulo α entre el cateto adyacente y la hipotenusa. Introduce medidas positivas y un ángulo entre 0° y 90°. Útil para chaflanes, conos, planos inclinados y pasos de cuerda.</p>
+<p class="note">Ángulo <b class="tA">α</b> entre el cateto adyacente (<b class="tCA">CA</b>) y la hipotenusa (<b class="tH">H</b>); <b class="tCO">CO</b> = cateto opuesto. Introduce medidas positivas y un ángulo entre 0° y 90°. Útil para chaflanes, conos, planos inclinados y pasos de cuerda.</p>
 </section>
 
 <section id="t12">
@@ -241,33 +352,69 @@ main{padding-bottom:110px}
 <div><label>Calidad del eje (IT)</label><select id="toIs"></select></div>
 </div>
 <p class="note" id="toerr" style="color:var(--ac)"></p>
-<div class="res" id="tohw"><div style="grid-column:1/-1"><b id="toHt" style="font-size:18px">–</b><span>Tolerancia ISO del agujero</span></div>
-<div><b id="toHmin">–</b><span>Agujero mínimo (mm)</span></div><div><b id="toHmax">–</b><span>Agujero máximo (mm)</span></div></div>
-<div class="res" id="toew"><div style="grid-column:1/-1"><b id="toEt" style="font-size:18px">–</b><span>Tolerancia ISO del eje</span></div>
-<div><b id="toEmin">–</b><span>Eje mínimo (mm)</span></div><div><b id="toEmax">–</b><span>Eje máximo (mm)</span></div></div>
+<div class="res" id="tohw"><div class="tolv"><span class="tolc">Agujero</span><span class="tolr"><b id="toHt">–</b><span class="tolp">(</span><span class="tols"><b id="toHes">–</b><b id="toHei">–</b></span><span class="tolp">)</span></span><span class="toll">Medida: de <b id="toHmin">–</b> a <b id="toHmax">–</b> mm</span></div></div>
+<div class="res" id="toew"><div class="tolv"><span class="tolc">Eje</span><span class="tolr"><b id="toEt">–</b><span class="tolp">(</span><span class="tols"><b id="toEes">–</b><b id="toEei">–</b></span><span class="tolp">)</span></span><span class="toll">Medida: de <b id="toEmin">–</b> a <b id="toEmax">–</b> mm</span></div></div>
 <div class="res" id="tofw"><div style="grid-column:1/-1"><b id="toFt" style="font-size:18px">–</b><span id="toFs"></span></div></div>
-<p class="note">Cálculo orientativo ISO 286 para agujeros D, E, F, G, H y JS, y ejes d, e, f, g, h y js, calidades IT5 a IT12, de 1 a 500 mm. Confirma cotas críticas con la tabla de la norma y el plano.</p>
+<div style="margin-top:14px"><div id="tobadge" style="display:none;color:#fff;font-weight:800;padding:8px 12px;border-radius:8px;margin-bottom:8px"></div><svg id="tosvg" viewBox="0 0 360 275" style="max-width:560px"></svg></div>
+<p class="note">Dibujo de referencia: la holgura o el apriete están exagerados para que se vean, no está a escala.</p>
+<p class="note">Cálculo orientativo ISO 286 para agujeros A a ZC y ejes a a zc, calidades IT1 a IT18 (cada letra muestra solo sus calidades habituales), de 1 a 500 mm. CD, EF y FG solo hasta 10 mm. Confirma cotas críticas con la tabla de la norma y el plano.</p>
 </section>
 
 <section id="t13">
 <h2 style="margin:0 0 12px;font-size:20px">Calculadora de arcos</h2>
 <p class="note" style="margin-top:0">Elige dos valores conocidos, introdúcelos y se calculan los demás. Arcos menores de 180°.</p>
 <div class="grid">
-<div><label>Valor conocido 1</label><select id="ak1"></select></div>
-<div><label id="al1">Radio R · mm</label><input id="av1" type="number" step="any" value="50"></div>
-<div><label>Valor conocido 2</label><select id="ak2"></select></div>
-<div><label id="al2">Ángulo A · °</label><input id="av2" type="number" step="any" value="45"></div>
+<div><label class="lk">Valor conocido 1</label><select id="ak1"></select></div>
+<div><label class="lk" id="al1">Radio <b class="cR">R</b> · mm</label><input id="av1" type="number" step="any" value="50"></div>
+<div><label class="lk">Valor conocido 2</label><select id="ak2"></select></div>
+<div><label class="lk" id="al2">Ángulo <b class="cA">A</b> · °</label><input id="av2" type="number" step="any" value="45"></div>
 </div>
 <p class="note" id="aerr" style="color:var(--ac)"></p>
 <div class="wrap"><div><svg id="asvg" viewBox="0 0 300 200" style="max-width:100%"></svg></div>
 <div class="res" style="margin-top:0">
-<div><b id="aH">–</b><span>Altura o flecha H (mm)</span></div>
-<div><b id="aW">–</b><span>Anchura o cuerda W (mm)</span></div>
-<div><b id="aR">–</b><span>Radio R (mm)</span></div>
-<div><b id="aL">–</b><span>Longitud de arco L (mm)</span></div>
-<div><b id="aA">–</b><span>Ángulo central A (°)</span></div>
+<div data-k="H"><b id="aH">–</b><span>Altura o flecha <b class="cH">H</b> (mm)</span></div>
+<div data-k="W"><b id="aW">–</b><span>Anchura o cuerda <b class="cW">W</b> (mm)</span></div>
+<div data-k="R"><b id="aR">–</b><span>Radio <b class="cR">R</b> (mm)</span></div>
+<div data-k="L"><b id="aL">–</b><span>Longitud de arco <b class="cL">L</b> (mm)</span></div>
+<div data-k="A"><b id="aA">–</b><span>Ángulo central <b class="cA">A</b> (°)</span></div>
 </div></div>
-<p class="note">Esquema de referencia, no a escala. H = altura o flecha · W = anchura o cuerda · R = radio · L = longitud del arco · A = ángulo central.</p>
+<p class="note">Esquema de referencia, no a escala. <b class="cH">H</b> = altura o flecha · <b class="cW">W</b> = anchura o cuerda · <b class="cR">R</b> = radio · <b class="cL">L</b> = longitud del arco · <b class="cA">A</b> = ángulo central.</p>
+</section>
+
+<section id="t14">
+<h2 style="margin:0 0 12px;font-size:20px">Hexágono / Cuadrado · Ø de barra</h2>
+<div class="grid">
+<div><label class="lk">Forma</label><select id="ff"><option value="hx">Hexágono</option><option value="sq">Cuadrado</option><option value="rc">Rectángulo</option></select></div>
+<div id="fkw"><label class="lk">Valor conocido</label><select id="fk"></select></div>
+<div><label class="lk" id="fl1">Entre caras <b class="xH">H</b> · mm</label><input id="fv1" type="number" step="any" value="24"></div>
+<div id="fw2" style="display:none"><label class="lk" id="fl2">Alto <b class="bB">B</b> · mm</label><input id="fv2" type="number" step="any" value="10"></div>
+<div><label class="lk">Decimales</label><select id="fd"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option></select></div>
+</div>
+<p class="note" id="ferr" style="color:var(--ac)"></p>
+<div class="wrap"><div><svg id="fsvg" viewBox="0 0 300 260" style="max-width:100%"></svg></div>
+<div class="res" id="fres" style="margin-top:0"></div></div>
+<p class="note" id="fnote"></p>
+</section>
+
+<section id="t16">
+<h2 style="margin:0 0 12px;font-size:20px">Calculadora científica</h2>
+<div class="scw">
+<div id="scmode" class="scmode"><button data-m="normal">Normal</button><button data-m="cientifica" class="on">Científica</button></div>
+<input id="scx" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Escribe o pulsa: 2×sin(30)+√16">
+<div class="scr2"><span id="scmem" class="scmem"></span><span id="scr" class="scr"></span></div>
+<div id="sck" class="sck">
+<button data-k="MC" class="scmb">MC</button><button data-k="MR" class="scmb">MR</button><button data-k="M+" class="scmb">M+</button><button data-k="M-" class="scmb">M−</button><button data-k="MS" class="scmb">MS</button>
+<button data-k="sin(" class="scs">sin</button><button data-k="cos(" class="scs">cos</button><button data-k="tan(" class="scs">tan</button><button data-k="π" class="scs">π</button><button data-k="MODO" class="scs scm">GRA</button>
+<button data-k="asin(" class="scs">sin⁻¹</button><button data-k="acos(" class="scs">cos⁻¹</button><button data-k="atan(" class="scs">tan⁻¹</button><button data-k="√(" class="scs">√</button><button data-k="^" class="scs">xʸ</button>
+<button data-k="ln(" class="scs">ln</button><button data-k="log(" class="scs">log</button><button data-k="²" class="scs">x²</button><button data-k="(" class="scs">(</button><button data-k=")" class="scs">)</button>
+<button data-k="7" class="scn">7</button><button data-k="8" class="scn">8</button><button data-k="9" class="scn">9</button><button data-k="÷" class="sco">÷</button><button data-k="C" class="scc">C</button>
+<button data-k="4" class="scn">4</button><button data-k="5" class="scn">5</button><button data-k="6" class="scn">6</button><button data-k="×" class="sco">×</button><button data-k="DEL" class="scc">⌫</button>
+<button data-k="1" class="scn">1</button><button data-k="2" class="scn">2</button><button data-k="3" class="scn">3</button><button data-k="−" class="sco">−</button><button data-k="%">%</button>
+<button data-k="0" class="scn">0</button><button data-k="." class="scn">.</button><button data-k="NEG">±</button><button data-k="+" class="sco">+</button><button data-k="=" class="sce">=</button>
+</div>
+<div id="sch" class="sch"></div>
+<p class="note">Memoria: MS guarda el número, M+ y M− le suman o restan, MR lo escribe y MC la borra. Se conserva aunque cierres la calculadora. En modo científico, los ángulos van en grados (GRA) o radianes (RAD): pulsa el botón para cambiar. Acepta coma o punto decimal y Enter para calcular; toca una línea del historial para reutilizar el resultado.</p>
+</div>
 </section>
 </main>
 
@@ -281,6 +428,9 @@ main{padding-bottom:110px}
 <label><input type="checkbox" id="vau"> Aplicar sin confirmar</label></div>
 </div>
 
+<script src="tol.js"></script>
+<script src="ajdib.js"></script>
+<script src="dib.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
@@ -346,32 +496,39 @@ patron();carga();
 const M=(n,D,P,b)=>({n,D,P,b});
 const IN=(n,Di,tpi,b)=>({n,D:Di*25.4,P:25.4/tpi,t:tpi,b});
 const NP=(n,Di,tpi,b)=>({n,D:Di*25.4,P:25.4/tpi,t:tpi,b,hf:.8});
+const GG=(n,D,tpi,b)=>({n,D,P:25.4/tpi,t:tpi,b,hf:.6403});
+const WW=(n,Di,tpi,b)=>({n,D:Di*25.4,P:25.4/tpi,t:tpi,b,hf:.6403});
 const ROSCAS={
  'Métrica gruesa':[M('M3',3,.5,2.5),M('M4',4,.7,3.3),M('M5',5,.8,4.2),M('M6',6,1,5),M('M8',8,1.25,6.8),M('M10',10,1.5,8.5),M('M12',12,1.75,10.2),M('M14',14,2,12),M('M16',16,2,14),M('M18',18,2.5,15.5),M('M20',20,2.5,17.5),M('M22',22,2.5,19.5),M('M24',24,3,21),M('M27',27,3,24),M('M30',30,3.5,26.5)],
  'Métrica fina':[M('M8x1',8,1),M('M10x1',10,1),M('M10x1.25',10,1.25),M('M12x1.25',12,1.25),M('M12x1.5',12,1.5),M('M14x1.5',14,1.5),M('M16x1.5',16,1.5),M('M18x1.5',18,1.5),M('M20x1.5',20,1.5),M('M22x1.5',22,1.5),M('M24x1.5',24,1.5),M('M24x2',24,2),M('M27x2',27,2),M('M30x1.5',30,1.5),M('M30x2',30,2)],
- 'UNC':[IN('#4-40',.112,40),IN('#6-32',.138,32),IN('#8-32',.164,32),IN('#10-24',.19,24),IN('1/4-20',.25,20),IN('5/16-18',.3125,18),IN('3/8-16',.375,16),IN('7/16-14',.4375,14),IN('1/2-13',.5,13),IN('9/16-12',.5625,12),IN('5/8-11',.625,11),IN('3/4-10',.75,10),IN('7/8-9',.875,9),IN('1-8',1,8)],
- 'UNF':[IN('#6-40',.138,40),IN('#8-36',.164,36),IN('#10-32',.19,32),IN('1/4-28',.25,28),IN('5/16-24',.3125,24),IN('3/8-24',.375,24),IN('7/16-20',.4375,20),IN('1/2-20',.5,20),IN('9/16-18',.5625,18),IN('5/8-18',.625,18),IN('3/4-16',.75,16),IN('7/8-14',.875,14),IN('1-12',1,12)],
- 'Gas BSP (G)':[IN('G1/8',.383,28,8.8),IN('G1/4',.518,19,11.8),IN('G3/8',.656,19,15.25),IN('G1/2',.825,14,19),IN('G5/8',.902,14,21),IN('G3/4',1.041,14,24.5),IN('G1',1.309,11,30.5)],
- 'NPT (cónica 1:16)':[NP('1/16-27',.3125,27,6.3),NP('1/8-27',.405,27,8.6),NP('1/4-18',.54,18,11.1),NP('3/8-18',.675,18,14.7),NP('1/2-14',.84,14,18.3),NP('3/4-14',1.05,14,23.4),NP('1-11.5',1.315,11.5,29.4),NP('1-1/4-11.5',1.66,11.5,38.1),NP('1-1/2-11.5',1.9,11.5,44),NP('2-11.5',2.375,11.5,56.4)]
+ 'UNC':[IN('Nº 1-64',0.073,64),IN('Nº 2-56',0.086,56),IN('Nº 3-48',0.099,48),IN('Nº 4-40',0.112,40),IN('Nº 5-40',0.125,40),IN('Nº 6-32',0.138,32),IN('Nº 8-32',0.164,32),IN('Nº 10-24',0.19,24),IN('Nº 12-24',0.216,24),IN('1/4-20',0.25,20),IN('5/16-18',0.3125,18),IN('3/8-16',0.375,16),IN('7/16-14',0.4375,14),IN('1/2-13',0.5,13),IN('9/16-12',0.5625,12),IN('5/8-11',0.625,11),IN('3/4-10',0.75,10),IN('7/8-9',0.875,9),IN('1-8',1,8),IN('1 1/8-7',1.125,7),IN('1 1/4-7',1.25,7),IN('1 3/8-6',1.375,6),IN('1 1/2-6',1.5,6),IN('1 3/4-5',1.75,5),IN('2-4 1/2',2,4.5),IN('2 1/4-4 1/2',2.25,4.5),IN('2 1/2-4',2.5,4),IN('2 3/4-4',2.75,4),IN('3-4',3,4),IN('3 1/4-4',3.25,4),IN('3 1/2-4',3.5,4),IN('3 3/4-4',3.75,4),IN('4-4',4,4)],
+ 'UNF':[IN('Nº 0-80',0.06,80),IN('Nº 1-72',0.073,72),IN('Nº 2-64',0.086,64),IN('Nº 3-56',0.099,56),IN('Nº 4-48',0.112,48),IN('Nº 5-44',0.125,44),IN('Nº 6-40',0.138,40),IN('Nº 8-36',0.164,36),IN('Nº 10-32',0.19,32),IN('Nº 12-28',0.216,28),IN('1/4-28',0.25,28),IN('5/16-24',0.3125,24),IN('3/8-24',0.375,24),IN('7/16-20',0.4375,20),IN('1/2-20',0.5,20),IN('9/16-18',0.5625,18),IN('5/8-18',0.625,18),IN('3/4-16',0.75,16),IN('7/8-14',0.875,14),IN('1-12',1,12),IN('1 1/8-12',1.125,12),IN('1 1/4-12',1.25,12),IN('1 3/8-12',1.375,12),IN('1 1/2-12',1.5,12)],
+ 'UNEF':[IN('Nº 12-32',0.216,32),IN('1/4-32',0.25,32),IN('5/16-32',0.3125,32),IN('3/8-32',0.375,32),IN('7/16-28',0.4375,28),IN('1/2-28',0.5,28),IN('9/16-24',0.5625,24),IN('5/8-24',0.625,24),IN('11/16-24',0.6875,24),IN('3/4-20',0.75,20),IN('13/16-20',0.8125,20),IN('7/8-20',0.875,20),IN('15/16-20',0.9375,20),IN('1-20',1,20),IN('1 1/16-18',1.0625,18),IN('1 1/8-18',1.125,18),IN('1 3/16-18',1.1875,18),IN('1 1/4-18',1.25,18),IN('1 5/16-18',1.3125,18),IN('1 3/8-18',1.375,18),IN('1 7/16-18',1.4375,18),IN('1 1/2-18',1.5,18),IN('1 9/16-18',1.5625,18),IN('1 5/8-18',1.625,18),IN('1 11/16-18',1.6875,18)],
+ 'UN':[IN('1 1/16-12',1.0625,12),IN('1 1/16-16',1.0625,16),IN('1 1/8-8',1.125,8),IN('1 1/8-16',1.125,16),IN('1 3/16-12',1.1875,12),IN('1 3/16-16',1.1875,16),IN('1 1/4-8',1.25,8),IN('1 1/4-12',1.25,12),IN('1 1/4-16',1.25,16),IN('1 3/8-8',1.375,8),IN('1 3/8-12',1.375,12),IN('1 3/8-16',1.375,16),IN('1 1/2-8',1.5,8),IN('1 1/2-12',1.5,12),IN('1 1/2-16',1.5,16),IN('1 3/4-8',1.75,8),IN('1 3/4-12',1.75,12),IN('1 3/4-16',1.75,16),IN('2-8',2,8),IN('2-12',2,12),IN('2-16',2,16),IN('2 1/4-8',2.25,8),IN('2 1/2-8',2.5,8),IN('2 3/4-8',2.75,8),IN('3-8',3,8)],
+ 'BSW (Whitworth)':[WW('1/16-60',0.0625,60),WW('3/32-48',0.09375,48),WW('1/8-40',0.125,40),WW('5/32-32',0.15625,32),WW('3/16-24',0.1875,24),WW('7/32-24',0.21875,24),WW('1/4-20',0.25,20),WW('5/16-18',0.3125,18),WW('3/8-16',0.375,16),WW('7/16-14',0.4375,14),WW('1/2-12',0.5,12),WW('9/16-12',0.5625,12),WW('5/8-11',0.625,11),WW('11/16-11',0.6875,11),WW('3/4-10',0.75,10),WW('7/8-9',0.875,9),WW('1-8',1,8),WW('1 1/8-7',1.125,7),WW('1 1/4-7',1.25,7),WW('1 3/8-6',1.375,6),WW('1 1/2-6',1.5,6),WW('1 5/8-5',1.625,5),WW('1 3/4-5',1.75,5),WW('1 7/8-4.5',1.875,4.5),WW('2-4.5',2,4.5),WW('2 1/4-4',2.25,4),WW('2 1/2-4',2.5,4),WW('2 3/4-3.5',2.75,3.5),WW('3-3.5',3,3.5),WW('3 1/4-3.25',3.25,3.25),WW('3 1/2-3.25',3.5,3.25),WW('3 3/4-3',3.75,3),WW('4-3',4,3),WW('4 1/2-2.875',4.5,2.875),WW('5-2.75',5,2.75),WW('5 1/2-2.625',5.5,2.625),WW('6-2.5',6,2.5)],
+ 'BSF (Whitworth fina)':[WW('3/16-32',0.1875,32),WW('7/32-28',0.21875,28),WW('1/4-26',0.25,26),WW('9/32-26',0.28125,26),WW('5/16-22',0.3125,22),WW('3/8-20',0.375,20),WW('7/16-18',0.4375,18),WW('1/2-16',0.5,16),WW('9/16-16',0.5625,16),WW('5/8-14',0.625,14),WW('11/16-14',0.6875,14),WW('3/4-12',0.75,12),WW('7/8-11',0.875,11),WW('1-10',1,10),WW('1 1/8-9',1.125,9),WW('1 1/4-9',1.25,9),WW('1 3/8-8',1.375,8),WW('1 1/2-8',1.5,8),WW('1 5/8-8',1.625,8),WW('1 3/4-7',1.75,7),WW('2-7',2,7),WW('2 1/4-6',2.25,6),WW('2 1/2-6',2.5,6),WW('2 3/4-6',2.75,6),WW('3-5',3,5),WW('3 1/4-5',3.25,5),WW('3 1/2-4.5',3.5,4.5),WW('3 3/4-4.5',3.75,4.5),WW('4-4.5',4,4.5),WW('4 1/4-4',4.25,4)],
+ 'Gas BSP (G)':[GG('G 1/16',7.723,28,6.8),GG('G 1/8',9.728,28,8.8),GG('G 1/4',13.157,19,11.8),GG('G 3/8',16.662,19,15.25),GG('G 1/2',20.955,14,19),GG('G 5/8',22.911,14,21),GG('G 3/4',26.441,14,24.5),GG('G 7/8',30.201,14,28.25),GG('G 1',33.249,11,30.5),GG('G 1 1/8',37.897,11,35.5),GG('G 1 1/4',41.91,11,39.5),GG('G 1 3/8',44.323,11,42),GG('G 1 1/2',47.803,11,45.25),GG('G 1 3/4',53.746,11,51),GG('G 2',59.614,11,57),GG('G 2 1/4',65.71,11,63),GG('G 2 1/2',75.184,11,72.5),GG('G 2 3/4',81.534,11,79),GG('G 3',87.884,11,85),GG('G 3 1/4',93.98,11,91.5),GG('G 3 1/2',100.33,11,97.5),GG('G 3 3/4',106.68,11,104),GG('G 4',113.03,11,110.5),GG('G 4 1/2',125.73,11,123),GG('G 5',138.43,11,135.5),GG('G 5 1/2',151.13,11,148.5),GG('G 6',163.83,11,161)],
+ 'NPT (cónica para tubos)':[NP('1/16"',0.3125,27,6.3),NP('1/8"',0.405,27,8.6),NP('1/4"',0.54,18,11.1),NP('3/8"',0.675,18,14.7),NP('1/2"',0.84,14,18.3),NP('3/4"',1.05,14,23.4),NP('1"',1.315,11.5,29.4),NP('1 1/4"',1.66,11.5,38.1),NP('1 1/2"',1.9,11.5,44),NP('2"',2.375,11.5,56.4),NP('2 1/2"',2.875,8,66.7),NP('3"',3.5,8,82.6),NP('3 1/2"',4,8,95.3),NP('4"',4.5,8,108),NP('5"',5.563,8,134.5),NP('6"',6.625,8,161.5),NP('8"',8.625,8,212),NP('10"',10.75,8,265.5),NP('12"',12.75,8,316),NP('14"',14,8,347.5),NP('16"',16,8,398),NP('18"',18,8,448.5),NP('20"',20,8,499),NP('24"',24,8,600)]
 };
 $('ser').innerHTML=Object.keys(ROSCAS).map(k=>`<option>${k}</option>`).join('');
 function llenaMed(){ $('med').innerHTML=ROSCAS[$('ser').value].map((r,i)=>`<option value="${i}">${r.n}</option>`).join(''); rosca(); }
 function rosca(){
   const r=ROSCAS[$('ser').value][+$('med').value||0];
   const teo=r.D-r.P, brc=r.b||Math.round(teo*10)/10;
-  const vc=+$('rvc').value||0, S=vc>0?1000*vc/(Math.PI*r.D):0;
   $('rD').textContent=f(r.D,2);$('rP').textContent=f(r.P,3);$('rT').textContent=r.t?r.t+' TPI':f(25.4/r.P,1)+' TPI';
   $('rB').textContent=f(brc,2);$('rBt').textContent=f(teo,2);$('rH').textContent=f((r.hf||.6134)*r.P,3);
-  $('rRS').textContent=Math.round(S);$('rRF').textContent=Math.round(S*r.P);
+  $('rAng').textContent=(r.hf===.6403?'55':'60')+'°';
   $('rRZ').textContent=f((+$('rlen').value||0)+2*r.P,1);
+  if(typeof dibRosca==='function')dibRosca(r.D,r.P,brc,r.hf===.6403?55:60,+$('rlen').value||0,(+$('rlen').value||0)+2*r.P);
 }
-$('ser').onchange=llenaMed;$('med').onchange=rosca;$('rvc').oninput=rosca;$('rlen').oninput=rosca;
+$('ser').onchange=llenaMed;$('med').onchange=rosca;$('rlen').oninput=rosca;
 
 /* Trigonometría */
 const GM={ah:['Ángulo α (°)','Hipotenusa (H) · mm'],aa:['Ángulo α (°)','Cateto adyacente (CA) · mm'],ao:['Ángulo α (°)','Cateto opuesto (CO) · mm'],
  co:['Cateto adyacente (CA) · mm','Cateto opuesto (CO) · mm'],ch:['Cateto adyacente (CA) · mm','Hipotenusa (H) · mm'],oh:['Cateto opuesto (CO) · mm','Hipotenusa (H) · mm']};
 function trig(){
-  const m=$('gmod').value,[l1,l2]=GM[m];$('gl1').textContent=l1;$('gl2').textContent=l2;
+  const m=$('gmod').value,[l1,l2]=GM[m];const TC=t=>t.replace('α','<b class="tA">α</b>').replace(/\((CA|CO|H)\)/,'(<b class="t$1">$1</b>)');
+  $('gl1').innerHTML=TC(l1);$('gl2').innerHTML=TC(l2);
   const v1=+$('gv1').value,v2=+$('gv2').value,R=Math.PI/180;let ca,co,h,a,err='';
   const ang=m[0]==='a';
   if(!(v1>0&&v2>0))err='Introduce valores mayores que cero.';
@@ -390,49 +547,48 @@ function trig(){
   if(err){['gA','gCA','gCO','gH'].forEach(i=>$(i).textContent='–');$('gB').textContent='';$('gtr').textContent='';$('gsvg').innerHTML='';return}
   $('gA').textContent=f(a,3)+'°';$('gB').textContent='β = '+f(90-a,3)+'°';
   $('gCA').textContent=f(ca,3);$('gCO').textContent=f(co,3);$('gH').textContent=f(h,3);
-  $('gtr').textContent='sen(α) = CO / H = '+f(co/h,6)+'  ·  cos(α) = CA / H = '+f(ca/h,6)+'  ·  tan(α) = CO / CA = '+f(co/ca,6);
+  const ta='<b class="tA">α</b>',tca='<b class="tCA">CA</b>',tco='<b class="tCO">CO</b>',th='<b class="tH">H</b>';
+  $('gtr').innerHTML=`sen(${ta}) = ${tco} / ${th} = ${f(co/h,6)}  ·  cos(${ta}) = ${tca} / ${th} = ${f(ca/h,6)}  ·  tan(${ta}) = ${tco} / ${tca} = ${f(co/ca,6)}`;
   const s=Math.min(220/ca,110/co),Ax=30,Ay=160,Cx=Ax+ca*s,By=Ay-co*s,ar=26*Math.min(1,Math.max(.4,ca*s/120));
   const ax=Ax+ar*Math.cos(a*R),ay=Ay-ar*Math.sin(a*R);
-  $('gsvg').innerHTML=`<polygon points="${Ax},${Ay} ${Cx},${Ay} ${Cx},${By}" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round"/>
+  $('gsvg').innerHTML=`<line x1="${Ax}" y1="${Ay}" x2="${Cx}" y2="${Ay}" stroke="var(--tCA)" stroke-width="3" stroke-linecap="round"/>
+<line x1="${Cx}" y1="${Ay}" x2="${Cx}" y2="${By}" stroke="var(--tCO)" stroke-width="3" stroke-linecap="round"/>
+<line x1="${Ax}" y1="${Ay}" x2="${Cx}" y2="${By}" stroke="var(--tH)" stroke-width="3" stroke-linecap="round"/>
 <path d="M${Cx-10},${Ay} L${Cx-10},${Ay-10} L${Cx},${Ay-10}" fill="none" stroke="currentColor" stroke-width="1.2"/>
-<path d="M${Ax+ar},${Ay} A${ar},${ar} 0 0 0 ${ax},${ay}" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<path d="M${Ax+ar},${Ay} A${ar},${ar} 0 0 0 ${ax},${ay}" fill="none" stroke="var(--tA)" stroke-width="1.8"/>
 <g fill="currentColor" font-size="13"><text x="${Ax-4}" y="${Ay+16}">A</text><text x="${Cx-2}" y="${Ay+16}">C</text><text x="${Cx+2}" y="${By-6}">B</text>
-<text x="${Ax+ar+4}" y="${Ay-6}" font-size="12">α</text>
-<text x="${(Ax+Cx)/2}" y="${Ay+16}" text-anchor="middle" font-size="11">CA</text>
-<text x="${Cx+6}" y="${(Ay+By)/2}" font-size="11">CO</text>
-<text x="${(Ax+Cx)/2-8}" y="${(Ay+By)/2-8}" font-size="11" text-anchor="end">H</text></g>`;
+<text x="${Ax+ar+4}" y="${Ay-6}" font-size="14" font-weight="500" fill="var(--tA)">α</text>
+<text x="${(Ax+Cx)/2}" y="${Ay+18}" text-anchor="middle" font-size="13" font-weight="500" fill="var(--tCA)">CA</text>
+<text x="${Cx+7}" y="${(Ay+By)/2+4}" font-size="13" font-weight="500" fill="var(--tCO)">CO</text>
+<text x="${(Ax+Cx)/2-8}" y="${(Ay+By)/2-8}" font-size="13" font-weight="500" text-anchor="end" fill="var(--tH)">H</text></g>`;
 }
 ['gmod','gv1','gv2'].forEach(i=>{$(i).oninput=trig;$(i).onchange=trig});
 /* Tolerancias ISO 286 */
 const RG=[3,6,10,18,30,50,80,120,180,250,315,400,500];
-const ITT=[[4,6,10,14,25,40,60,100],[5,8,12,18,30,48,75,120],[6,9,15,22,36,58,90,150],[8,11,18,27,43,70,110,180],[9,13,21,33,52,84,130,210],[11,16,25,39,62,100,160,250],[13,19,30,46,74,120,190,300],[15,22,35,54,87,140,220,350],[18,25,40,63,100,160,250,400],[20,29,46,72,115,185,290,460],[23,32,52,81,130,210,320,520],[25,36,57,89,140,230,360,570],[27,40,63,97,155,250,400,630]];
+/* IT1 a IT18 en µm (ISO 286-1) */
+const ITT=[[0.8,1.2,2,3,4,6,10,14,25,40,60,100,140,250,400,600,1000,1400],[1,1.5,2.5,4,5,8,12,18,30,48,75,120,180,300,480,750,1200,1800],[1,1.5,2.5,4,6,9,15,22,36,58,90,150,220,360,580,900,1500,2200],[1.2,2,3,5,8,11,18,27,43,70,110,180,270,430,700,1100,1800,2700],[1.5,2.5,4,6,9,13,21,33,52,84,130,210,330,520,840,1300,2100,3300],[1.5,2.5,4,7,11,16,25,39,62,100,160,250,390,620,1000,1600,2500,3900],[2,3,5,8,13,19,30,46,74,120,190,300,460,740,1200,1900,3000,4600],[2.5,4,6,10,15,22,35,54,87,140,220,350,540,870,1400,2200,3500,5400],[3.5,5,8,12,18,25,40,63,100,160,250,400,630,1000,1600,2500,4000,6300],[4.5,7,10,14,20,29,46,72,115,185,290,460,720,1150,1850,2900,4600,7200],[6,8,12,16,23,32,52,81,130,210,320,520,810,1300,2100,3200,5200,8100],[7,9,13,18,25,36,57,89,140,230,360,570,890,1400,2300,3600,5700,8900],[8,10,15,20,27,40,63,97,155,250,400,630,970,1550,2500,4000,6300,9700]];
 const ESD={d:[-20,-30,-40,-50,-65,-80,-100,-120,-145,-170,-190,-210,-230],e:[-14,-20,-25,-32,-40,-50,-60,-72,-85,-100,-110,-125,-135],
  f:[-6,-10,-13,-16,-20,-25,-30,-36,-43,-50,-56,-62,-68],g:[-2,-4,-5,-6,-7,-9,-10,-12,-14,-15,-17,-18,-20]};
-const HL=['D','E','F','G','H','JS'],SL=['d','e','f','g','h','js'];
+const HL=Object.keys(HQ),SL=Object.keys(SQ);
 $('toL').innerHTML=HL.map(x=>`<option>${x}</option>`).join('');$('toL').value='H';
 $('toLs').innerHTML=SL.map(x=>`<option>${x}</option>`).join('');$('toLs').value='h';
-$('toI').innerHTML=[5,6,7,8,9,10,11,12].map(x=>`<option>${x}</option>`).join('');$('toI').value='7';
-$('toIs').innerHTML=[5,6,7,8,9,10,11,12].map(x=>`<option>${x}</option>`).join('');$('toIs').value='6';
-function tolDev(letter,it,ri,hole){
-  const IT=ITT[ri][it-5];
-  const l=letter.toLowerCase();
-  if(l==='js')return{lo:-IT/2,hi:IT/2,IT};
-  if(l==='h')return hole?{lo:0,hi:IT,IT}:{lo:-IT,hi:0,IT};
-  const es=ESD[l][ri];
-  return hole?{lo:-es,hi:-es+IT,IT}:{lo:es-IT,hi:es,IT};
-}
+llenaIT('toL','toI',HQ,7);llenaIT('toLs','toIs',SQ,6);
+const dv=v=>Math.abs(v)<1e-9?'0':(v>0?'+':'-')+(Math.abs(v)/1000).toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
 function tol(){
   const D=+$('toD').value,mo=$('tomo').value;
+  ['toHes','toHei','toEes','toEei'].forEach(i=>$(i).textContent='–');if($('tosvg'))$('tosvg').innerHTML='';if($('tobadge'))$('tobadge').style.display='none';
   $('tohw').hidden=mo==='ej';$('toew').hidden=mo==='ag';$('tofw').hidden=mo!=='aj';
   const bad=!(D>=1&&D<=500);
   $('toerr').textContent=bad?'El diámetro nominal debe estar entre 1 y 500 mm.':'';
   if(bad){['toHt','toHmin','toHmax','toEt','toEmin','toEmax','toFt'].forEach(i=>$(i).textContent='–');$('toFs').textContent='';return}
   const ri=RG.findIndex(r=>D<=r);
   const hl=$('toL').value,hi=+$('toI').value,sl=$('toLs').value,si=+$('toIs').value;
-  const h=tolDev(hl,hi,ri,true),s=tolDev(sl,si,ri,false);
+  const h0=tolHole(hl,hi,D),s0=tolShaft(sl,si,D);
+  if((mo!=='ej'&&!h0)||(mo!=='ag'&&!s0)){$('toerr').textContent='Esa tolerancia no está definida en ISO 286 para este diámetro (CD, EF y FG solo hasta 10 mm).';['toHt','toHmin','toHmax','toEt','toEmin','toEmax','toFt'].forEach(i=>$(i).textContent='–');$('toFs').textContent='';return}
+  const h=h0||{lo:0,hi:0},s=s0||{lo:0,hi:0};
   const Hmin=D+h.lo/1000,Hmax=D+h.hi/1000,Emin=D+s.lo/1000,Emax=D+s.hi/1000;
-  $('toHt').textContent='Agujero Ø'+D+' '+hl+hi;$('toHmin').textContent=f(Hmin,3);$('toHmax').textContent=f(Hmax,3);
-  $('toEt').textContent='Eje Ø'+D+' '+sl+si;$('toEmin').textContent=f(Emin,3);$('toEmax').textContent=f(Emax,3);
+  $('toHt').textContent='Ø'+D+' '+hl+hi;$('toHes').textContent=dv(h.hi);$('toHei').textContent=dv(h.lo);$('toHmin').textContent=f(Hmin,3);$('toHmax').textContent=f(Hmax,3);
+  $('toEt').textContent='Ø'+D+' '+sl+si;$('toEes').textContent=dv(s.hi);$('toEei').textContent=dv(s.lo);$('toEmin').textContent=f(Emin,3);$('toEmax').textContent=f(Emax,3);
   const jmin=Hmin-Emax,jmax=Hmax-Emin;
   $('toFt').textContent='Ajuste '+hl+hi+'/'+sl+si;
   let txt;
@@ -440,16 +596,21 @@ function tol(){
   else if(jmax<=1e-9)txt='Con apriete · apriete mínimo '+f(-jmax,3)+' mm · apriete máximo '+f(-jmin,3)+' mm';
   else txt='Incierto (transición) · juego máximo '+f(jmax,3)+' mm · apriete máximo '+f(-jmin,3)+' mm';
   $('toFs').textContent=txt;
+  if(typeof dibAj==='function')dibAj(D,h,s,mo,hl+hi,sl+si);
 }
 ['tomo','toD','toL','toI','toLs','toIs'].forEach(i=>{$(i).oninput=tol;$(i).onchange=tol});
+$('toL').onchange=$('toL').oninput=()=>{llenaIT('toL','toI',HQ);tol()};
+$('toLs').onchange=$('toLs').oninput=()=>{llenaIT('toLs','toIs',SQ);tol()};
 
 /* Arcos */
 const AK={H:'Altura H · mm',W:'Anchura W · mm',R:'Radio R · mm',L:'Longitud L · mm',A:'Ángulo A · °'};
-const AO=Object.keys(AK).map(k=>`<option value="${k}">${AK[k]}</option>`).join('');
+const AO=Object.keys(AK).map(k=>`<option value="${k}" class="c${k}">${AK[k]}</option>`).join('');
+const AKC=k=>AK[k].replace(/ ([HWRLA]) ·/,' <b class="c$1">$1</b> ·');
 $('ak1').innerHTML=AO;$('ak2').innerHTML=AO;$('ak1').value='R';$('ak2').value='A';
 function bis(fn,target){let lo=1e-9,hi=Math.PI/2;for(let i=0;i<80;i++){const m=(lo+hi)/2;if(fn(m)<target)lo=m;else hi=m}return(lo+hi)/2}
 function arco(){
-  const k1=$('ak1').value,k2=$('ak2').value;$('al1').textContent=AK[k1];$('al2').textContent=AK[k2];
+  const k1=$('ak1').value,k2=$('ak2').value;$('al1').innerHTML=AKC(k1);$('al2').innerHTML=AKC(k2);
+  $('ak1').style.color=`var(--c${k1})`;$('ak2').style.color=`var(--c${k2})`;
   const v={};v[k1]=+$('av1').value;v[k2]=+$('av2').value;
   const R_=Math.PI/180;let err='',R,x;
   const has=k=>k in v;
@@ -474,15 +635,16 @@ function arco(){
   $('aH').textContent=f(H,3);$('aW').textContent=f(W,3);$('aR').textContent=f(R,3);$('aL').textContent=f(L,3);$('aA').textContent=f(A,3);
   const xs=50*Math.PI/180,cx=150,cy=105,r=85,ex=r*Math.sin(xs),ey=cy-r*Math.cos(xs),top=cy-r;
   $('asvg').innerHTML=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="currentColor" opacity=".25"/>
-<path d="M${cx-ex},${ey} A${r},${r} 0 0 1 ${cx+ex},${ey}" fill="none" stroke="var(--ac)" stroke-width="3.5"/>
-<line x1="${cx-ex}" y1="${ey}" x2="${cx+ex}" y2="${ey}" stroke="currentColor" stroke-width="1.6"/>
-<line x1="${cx}" y1="${ey}" x2="${cx}" y2="${top}" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>
-<line x1="${cx}" y1="${cy}" x2="${cx+ex}" y2="${ey}" stroke="currentColor" stroke-width="1.2" opacity=".7"/>
-<line x1="${cx}" y1="${cy}" x2="${cx-ex}" y2="${ey}" stroke="currentColor" stroke-width="1.2" opacity=".7"/>
+<path d="M${cx-ex},${ey} A${r},${r} 0 0 1 ${cx+ex},${ey}" fill="none" stroke="var(--cL)" stroke-width="3.5"/>
+<line x1="${cx-ex}" y1="${ey}" x2="${cx+ex}" y2="${ey}" stroke="var(--cW)" stroke-width="2.2"/>
+<line x1="${cx}" y1="${ey}" x2="${cx}" y2="${top}" stroke="var(--cH)" stroke-width="2.2" stroke-dasharray="4 3"/>
+<line x1="${cx}" y1="${cy}" x2="${cx+ex}" y2="${ey}" stroke="var(--cR)" stroke-width="1.8"/>
+<line x1="${cx}" y1="${cy}" x2="${cx-ex}" y2="${ey}" stroke="var(--cR)" stroke-width="1.8"/>
+<path d="M${cx-ex*.18},${cy-(cy-ey)*.18} A${r*.18},${r*.18} 0 0 1 ${cx+ex*.18},${cy-(cy-ey)*.18}" fill="none" stroke="var(--cA)" stroke-width="1.8"/>
 <circle cx="${cx}" cy="${cy}" r="2.5" fill="currentColor"/>
-<g fill="currentColor" font-size="12"><text x="${cx+5}" y="${(ey+top)/2+4}">H</text><text x="${cx}" y="${ey+14}" text-anchor="middle">W</text>
-<text x="${cx+ex*.55+6}" y="${cy-(cy-ey)*.45}">R</text><text x="${cx+ex*.6}" y="${top+(ey-top)*.1-4}" fill="var(--ac)">L</text>
-<text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="11">A</text></g>`;
+<g font-size="14" font-weight="500"><text x="${cx+6}" y="${(ey+top)/2+5}" fill="var(--cH)">H</text><text x="${cx}" y="${ey+16}" text-anchor="middle" fill="var(--cW)">W</text>
+<text x="${cx+ex*.5+10}" y="${cy-(cy-ey)*.5+16}" fill="var(--cR)">R</text><text x="${cx+ex*.6}" y="${top+(ey-top)*.1-4}" fill="var(--cL)">L</text>
+<text x="${cx}" y="${cy-r*.18-8}" text-anchor="middle" fill="var(--cA)">A</text></g>`;
 }
 ['ak1','ak2','av1','av2'].forEach(i=>{$(i).oninput=arco;$(i).onchange=arco});
 
@@ -494,13 +656,11 @@ function fichaImprimir(){
 }
 $('pprint').onclick=fichaImprimir;
 /* Conversiones */
-const CV=[['cmm','cin',1/25.4],['cfm','cfi',1/25.4],['cvm','cvf',3.28084]];
-CV.forEach(([a,b,k])=>{
-  $(a).oninput=()=>{$(b).value=f(+$(a).value*k,4)};
-  $(b).oninput=()=>{$(a).value=f(+$(b).value/k,4)};
+const LU={cmm:1,cin:25.4,cft:304.8};
+Object.keys(LU).forEach(id=>$(id).oninput=()=>{
+  const s=$(id).value,mm=+s*LU[id];
+  Object.keys(LU).forEach(o=>{if(o!==id)$(o).value=s===''?'':+(mm/LU[o]).toFixed(4)});
 });
-$('ctp').oninput=()=>{const t=+$('ctp').value;$('cpm').value=t>0?f(25.4/t,4):''};
-$('cpm').oninput=()=>{const p=+$('cpm').value;$('ctp').value=p>0?f(25.4/p,3):''};
 llenaMed();
 
 /* Generador de programas */
@@ -511,6 +671,8 @@ function puntosGen(){
 }
 function genera(){
   $('gmw').style.display=$('gp').value==='man'?'block':'none';
+  const fg=['hx','sq','rc','cr'].includes($('go').value);document.querySelectorAll('.g-nohx').forEach(e=>e.style.display=fg?'none':'');if($('ghw'))$('ghw').style.display=fg?'':'none';
+  if(fg&&typeof genHex==='function'){$('gmw').style.display='none';figUI($('go').value);$('gout').value=genHex($('go').value);if(typeof progView==='function')progView(true);return}
   const c=$('gc').value,op=$('go').value,nm=$('gn').value||'1',T=+$('gt').value||1,
     Z=+$('gz').value,R=+$('gr').value,ZS=+$('gs').value,S=+$('gS').value,F=+$('gF').value,Q=+$('gq').value,P=+$('gk').value;
   const pts=puntosGen(), Ft=S*P;
@@ -539,6 +701,7 @@ function genera(){
     L.push('G80','G0 Z'+f(ZS,3),'M5','M30');
   }
   $('gout').value=L.join('\n');
+  if(typeof progView==='function')progView(false);
 }
 ['gc','go','gp','gn','gt','gz','gr','gs','gS','gF','gq','gk','gm'].forEach(i=>{$(i).oninput=genera;$(i).onchange=genera});
 document.querySelector('[data-t=t6]').addEventListener('click',genera);
@@ -584,264 +747,14 @@ $('htb').onclick=e=>{
 };
 rejilla();hPinta();trig();tol();arco();
 </script>
-<script>
-/* ===== Dictado por voz ===== */
-(()=>{
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const N=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-const isN=t=>t!==null&&typeof t==='object';
+<script src="fig.js"></script>
+<script src="hexprog.js"></script>
+<script src="progview.js"></script>
+<script src="conv.js"></script>
+<script src="sci.js"></script>
+<script src="voz.js"></script>
 
-/* --- Números dictados en palabras --- */
-const U={cero:0,un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiun:21,veintiuno:21,veintiuna:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29};
-const T={treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90};
-const H={cien:100,ciento:100};
-'dos tres cuatro quin seis sete ocho nove'.split(' ').forEach((p,i)=>{const w=p==='quin'?'quinient':p+'cient';H[w+'os']=H[w+'as']=(i+2)*100});
-const STOP=new Set(['agujeros','agujero','dientes','labios','filos','taladros','hilos']);
-function readInt(w,i){
-  if(w[i]==='cero')return{v:0,j:i+1};
-  let tot=0,cur=0,last='',j=i,any=false;
-  for(;j<w.length;j++){
-    const x=w[j];
-    if(typeof x!=='string')break;
-    if(x in H&&cur===0){cur=H[x];last='H'}
-    else if(x in T&&cur%100===0){cur+=T[x];last='T'}
-    else if(x==='y'&&last==='T'&&U[w[j+1]]>0&&U[w[j+1]]<10)continue;
-    else if(x in U&&x!=='cero'&&(cur%100===0||(last==='T'&&U[x]<10))){cur+=U[x];last='U'}
-    else if(x==='mil'&&tot===0){tot=(cur||1)*1000;cur=0;last='M'}
-    else break;
-    any=true;
-  }
-  return any?{v:tot+cur,j}:null;
-}
-function numTok(s){
-  const m=typeof s==='string'&&s.match(/^(-?)(\d+(?:[.,]\d+)*)$/);if(!m)return null;
-  let b=m[2];
-  if(b.includes(','))b=b.replace(/\./g,'').replace(',','.');
-  else if(/^[1-9]\d{0,2}(\.\d{3})+$/.test(b))b=b.replace(/\./g,'');
-  const v=parseFloat(b);return isFinite(v)?(m[1]?-v:v):null;
-}
-function tokens(txt){
-  const s=N(txt).replace(/ø/g,' diametro ').replace(/[º°]/g,' grados ').replace(/[–−]/g,'-')
-    .replace(/([a-z])(\d)/g,'$1 $2').replace(/(\d)([a-z])/g,'$1 $2');
-  const w=s.split(/[\s;:!?¿¡()"'«»]+/).map(t=>t.replace(/^[.,]+|[.,]+$/g,'')).filter(Boolean);
-  const out=[];
-  for(let i=0;i<w.length;){
-    let k=i,neg=false;
-    if((w[k]==='menos'||w[k]==='negativo')&&k+1<w.length&&(numTok(w[k+1])!==null||readInt(w,k+1))){neg=true;k++}
-    let v=null,j=k;const nt=numTok(w[k]);
-    if(nt!==null){v=nt;j=k+1}else{const r=readInt(w,k);if(r){v=r.v;j=r.j}}
-    if(v===null){out.push(w[i]);i++;continue}
-    const sp=w[j];
-    if(Number.isInteger(v)&&!/[.,]/.test(w[k])&&(sp==='coma'||sp==='punto'||(sp==='con'&&!STOP.has(w[j+2]||'')))){
-      let d='',q=j+1;
-      while(w[q]==='cero'){d+='0';q++}
-      if(/^\d+$/.test(w[q]||'')){d+=w[q];q++}
-      else{const r=readInt(w,q);if(r){d+=r.v;q=r.j;if(r.v<10)while(U[w[q]]!==undefined&&U[w[q]]<10){d+=U[w[q]];q++}}}
-      if(d){v=parseFloat(Math.abs(v)+'.'+d)*(v<0?-1:1);j=q}
-    }
-    if(w[j]==='y'&&w[j+1]==='medio'&&Number.isInteger(v)){v+=v<0?-.5:.5;j+=2}
-    out.push({n:neg?-v:v});i=j;
-  }
-  return out;
-}
-
-/* --- Palabras clave por pestaña: "id>frase|frase" y "id=valor>frase|frase" (desplegables) --- */
-function defs(f,s){
-  const d=[];
-  (f||'').split(';').filter(Boolean).forEach(e=>{const[id,p]=e.split('>');d.push({key:id,ph:p.split('|')})});
-  (s||'').split(';').filter(Boolean).forEach(e=>{const i=e.indexOf('>'),[id,v]=e.slice(0,i).split('=');d.push({key:id,v,sel:1,ph:e.slice(i+1).split('|')})});
-  return d;
-}
-const CFG={
- t1:{kw:defs('n>numero de agujeros|agujeros|agujero|taladros|numero;d>diametro del circulo|diametro|circulo;a0>angulo inicial|angulo de inicio|angulo|desfase|primer agujero|grados;cx>centro x|centro equis|equis|x;cy>centro y|centro i|y griega|i griega',
-   'dir=1>antihorario|sentido antihorario|contrario a las agujas;dir=-1>horario|sentido horario'),
-   ex:'«diámetro 205, 8 agujeros, ángulo 22,5»'},
- t2:{kw:defs('D>diametro de la herramienta|diametro de herramienta|diametro;z>numero de dientes|dientes|diente|labios|filos|cortes|zeta;vc>velocidad de corte|velocidad|vc|uve ce;fz>avance por diente|avance por vuelta|avance|fz|efe zeta',
-   'op=fresa>fresado|fresar|fresa;op=broca>taladrado|taladrar|broca;her=HSS>hss|acero rapido;her=Metal duro>metal duro|widia;her=Plaquitas>plaquitas|plaquita|insertos;mat=Acero bajo carbono (C45)>bajo carbono|acero al carbono|acero normal|acero;mat=Acero aleado / bonificado>acero aleado|aleado|bonificado;mat=Inoxidable (AISI 304)>acero inoxidable|inoxidable|inox;mat=Fundición gris>fundicion gris|fundicion;mat=Aluminio>aluminio;mat=Latón / bronce>laton|bronce;mat=Titanio>titanio;mat=Plástico (POM/PA)>plastico|nylon|poliamida|delrin'),
-   ex:'«aluminio, metal duro, diámetro 10, 3 dientes»'},
- t3:{kw:defs('rvc>velocidad de corte|velocidad|vc;rlen>longitud de rosca|longitud|largo|profundidad',
-   'ser=Métrica fina>metrica fina|fina;ser=Métrica gruesa>metrica gruesa|gruesa|metrica normal;ser=UNC>unc|u n c;ser=UNF>unf|u n f;ser=Gas BSP (G)>gas|bsp|whitworth;ser=NPT (cónica 1:16)>npt|n p t|conica'),
-   sp:spRosca,ex:'«M10» · «M12 por 1,5» · «longitud 20»'},
- t5:{kw:defs('cfm>milimetros por minuto|milimetro por minuto|mm por minuto|mm/min;cfi>pulgadas por minuto|ipm;cvm>metros por minuto|m/min;cvf>pies por minuto|pies|sfm;ctp>hilos por pulgada|hilos|tpi;cpm>paso en milimetros|paso en mm|paso;cmm>milimetros|milimetro|mm;cin>pulgadas|pulgada'),
-   ex:'«25 milímetros» · «2 pulgadas» · «paso 1,5»'},
- t6:{kw:defs('gn>numero de programa|programa;gt>numero de herramienta|herramienta|tool|t;gz>profundidad z|profundidad|z|zeta;gr>plano de aproximacion|aproximacion|distancia de seguridad|r|erre;gs>z de seguridad|zeta de seguridad|altura de seguridad|altura libre|seguridad;gS>revoluciones|rpm|s|ese|velocidad;gF>avance de taladrado|avance|f|efe;gq>profundidad de picado|picado|q|cu;gk>paso de rosca|paso',
-   'gc=hh>heidenhain|heiden hain|haidenhain|heidenhein|aidenhain;gc=fa>fanuc|fanu|fanuk;gc=fg>fagor;go=81>taladrado simple|taladrado;go=83>taladrado picado|picado profundo;go=84>roscado rigido|roscado|rosca|macho;gp=pat>patron circular|circular;gp=grid>patron rectangular|rectangular;gp=man>lista manual|manual'),
-   ex:'«Fanuc, roscado, profundidad 15, paso 1,25, S 800»'},
- t7:{kw:defs('lx>agujeros en x|numero en x|en x;ly>agujeros en y|agujeros en i|numero en y|en y|en i|filas;lpx>paso en x|paso x;lpy>paso en y|paso y|paso en i;lox>origen x|origen en x;loy>origen y|origen en y|origen i;lag>angulo de giro|giro|angulo|grados'),
-   ex:'«4 agujeros en X, 3 en Y, paso en X 20, paso en Y 15»'},
- t10:{kw:defs('hD>diametro;hz>dientes|labios|filos|zeta;hv>velocidad de corte|velocidad|vc;hf>avance por diente|avance|fz'),
-   ex:'«diámetro 12, 4 dientes, velocidad 120, avance 0,06»'},
- t11:{kw:defs('A>angulo|alfa|grados;H>hipotenusa;CA>cateto adyacente|adyacente;CO>cateto opuesto|opuesto'),virt:vTrig,
-   ex:'«ángulo 30, hipotenusa 100» · «adyacente 40, opuesto 30»'},
- t12:{kw:defs('toD>diametro nominal|diametro|nominal|medida','tomo=aj>ajuste;tomo=ag>solo agujero;tomo=ej>solo eje'),sp:spTol,
-   ex:'«diámetro 50, agujero H7, eje g6»'},
- t13:{kw:defs('R>radio;A>angulo|grados;W>cuerda|anchura|ancho;H>altura|flecha|alto;L>longitud de arco|longitud|desarrollo'),virt:vArco,
-   ex:'«radio 50, ángulo 45» · «cuerda 80, flecha 10»'}
-};
-const TABS=defs('t1>patron circular|circular;t2>rpm y avance|rpm|revoluciones|velocidades|avances;t3>roscado|roscas|rosca;t5>conversiones|conversion|mm pulgada|milimetros pulgadas;t11>trigonometria|triangulo;t12>tolerancias|tolerancia|ajustes;t13>arcos|arco;t7>patron rectangular|rectangular|rejilla;t6>programa cnc|programa|generador;t10>herramientas|biblioteca');
-const TRIG=new Set(['ir','ve','vete','abre','abrir','pestana','cambia','cambiar','muestra','pasa']);
-const FILL=new Set(['a','al','la','el','de','pestana']);
-
-function compile(d){const l=[];d.forEach(x=>x.ph.forEach(p=>l.push({d:x,w:p.split(' ')})));return l.sort((a,b)=>b.w.length-a.w.length)}
-Object.values(CFG).forEach(c=>c.l=compile(c.kw));const TL=compile(TABS);
-const at=(tk,i,l)=>l.find(e=>e.w.every((x,k)=>tk[i+k]===x));
-function hitsOf(tk,l){const h=[];for(let i=0;i<tk.length;){const m=at(tk,i,l);if(m){h.push({d:m.d,s:i,e:i+m.w.length});i+=m.w.length}else i++}return h}
-/* Cada número va al campo nombrado justo antes ("diámetro 205") o, si ese ya tiene valor, al nombrado justo después ("8 agujeros") */
-function assign(tk,hits){
-  const res=new Map(),num=hits.filter(h=>!h.d.sel);
-  for(let i=0;i<tk.length;i++){
-    if(!isN(tk[i]))continue;
-    const free=h=>h&&!res.has(h.d.key);
-    const pv=[...num].reverse().find(h=>h.e<=i),nx=num.find(h=>h.s>i);
-    let t=null;
-    if(free(pv)&&i-pv.e<=3&&!tk.slice(pv.e,i).some(isN)&&!hits.some(h=>h.s>=pv.e&&h.s<i))t=pv;
-    else if(free(nx)&&nx.s-i<=3&&!tk.slice(i+1,nx.s).some(isN))t=nx;
-    if(t)res.set(t.d.key,tk[i].n);
-  }
-  return res;
-}
-function spRosca(tk,a){
-  const R=ROSCAS;
-  for(let i=0;i<tk.length;i++){
-    if(!['m','eme','metrica'].includes(tk[i]))continue;
-    let j=i+1;if(tk[j]==='fina'||tk[j]==='gruesa')j++;
-    if(!isN(tk[j]))continue;
-    const D=tk[j].n;let P=null,e=j+1;
-    if((tk[e]==='x'||tk[e]==='por')&&isN(tk[e+1])){P=tk[e+1].n;e+=2}
-    let ser='Métrica gruesa',ix=R[ser].findIndex(r=>r.D===D&&(P===null||Math.abs(r.P-P)<1e-6));
-    if(ix<0&&P!==null){ser='Métrica fina';ix=R[ser].findIndex(r=>r.D===D&&Math.abs(r.P-P)<1e-6)}
-    if(ix<0){a.push({err:'No tengo la rosca M'+fx(D)+(P!==null?'×'+fx(P):'')+' en la tabla.'})}
-    else a.push({id:'ser',v:ser},{id:'med',v:String(ix),lb:'Medida',vt:R[ser][ix].n});
-    for(let k=i;k<e;k++)tk[k]='';
-    return;
-  }
-}
-function spTol(tk,a){
-  const L={d:'d',de:'d',e:'e',efe:'f',f:'f',g:'g',ge:'g',h:'h',hache:'h',js:'js',jota:'js'};
-  let ho=null,sh=null;
-  for(let i=0;i<tk.length;i++){
-    let ctx=null,j=i;
-    if(tk[i]==='agujero'||tk[i]==='eje'){ctx=tk[i];j=i+1}
-    const l=tk[j];if(typeof l!=='string'||!(l in L))continue;
-    let len=1;if(l==='jota'&&tk[j+1]==='ese')len=2;
-    if(!ctx&&['de','e','ge','efe','hache'].includes(l))continue;
-    const n=tk[j+len];if(!(isN(n)&&Number.isInteger(n.n)&&n.n>=5&&n.n<=12))continue;
-    const shaft=ctx==='eje'||(!ctx&&ho);
-    const v={l:L[l],it:n.n};if(shaft)sh=v;else ho=v;
-    for(let k=i;k<=j+len;k++)tk[k]='';
-  }
-  const mo=$('tomo').value;
-  if(ho&&sh&&mo!=='aj')a.push({id:'tomo',v:'aj'});
-  else if(ho&&!sh&&mo==='ej')a.push({id:'tomo',v:'ag'});
-  else if(sh&&!ho&&mo==='ag')a.push({id:'tomo',v:'ej'});
-  if(ho)a.push({id:'toL',v:ho.l.toUpperCase()},{id:'toI',v:String(ho.it)});
-  if(sh)a.push({id:'toLs',v:sh.l},{id:'toIs',v:String(sh.it)});
-}
-function vTrig(res,a){
-  const MO={ah:['A','H'],aa:['A','CA'],ao:['A','CO'],co:['CA','CO'],ch:['CA','H'],oh:['CO','H']};
-  const q=[...res.keys()];let m=$('gmod').value;
-  if(q.length>=2){const f=Object.keys(MO).find(k=>MO[k].includes(q[0])&&MO[k].includes(q[1]));if(f&&f!==m){m=f;a.push({id:'gmod',v:m})}}
-  MO[m].forEach((k,i)=>{if(res.has(k))a.push({id:'gv'+(i+1),v:res.get(k),lb:GM[m][i]})});
-  q.forEach(k=>{if(!MO[m].includes(k))a.push({err:'Con «'+$('gmod').selectedOptions[0].text+'» no se usa ese dato.'})});
-}
-function vArco(res,a){
-  const q=[...res.keys()];let k1=$('ak1').value,k2=$('ak2').value;
-  if(q.length>=2){k1=q[0];k2=q[1]}
-  else if(q.length===1&&q[0]!==k1&&q[0]!==k2)k2=q[0];
-  if(k1!==$('ak1').value)a.push({id:'ak1',v:k1});
-  if(k2!==$('ak2').value)a.push({id:'ak2',v:k2});
-  if(res.has(k1))a.push({id:'av1',v:res.get(k1),lb:AK[k1]});
-  if(res.has(k2))a.push({id:'av2',v:res.get(k2),lb:AK[k2]});
-}
-const curTab=()=>(document.querySelector('nav button.on')||{}).dataset.t||'t1';
-let lastF=null;
-document.addEventListener('focusin',e=>{if(e.target.matches('section input'))lastF=e.target});
-
-function plan(txt){
-  let tk=tokens(txt),tab=curTab();const a=[];
-  let k=0;if(TRIG.has(tk[0])){k=1;while(FILL.has(tk[k]))k++}
-  const tm=at(tk,k,TL);
-  if(tm&&(k>0||!at(tk,0,CFG[tab].l))){if(tm.d.key!==tab){tab=tm.d.key;a.push({tab})}tk=tk.slice(k+tm.w.length)}
-  const c=CFG[tab];
-  if(c.sp)c.sp(tk,a);
-  const hits=hitsOf(tk,c.l);
-  hits.filter(h=>h.d.sel).forEach(h=>{if(!a.some(x=>x.id===h.d.key))a.push({id:h.d.key,v:h.d.v})});
-  const res=assign(tk,hits);
-  if(c.virt)c.virt(res,a);
-  else res.forEach((v,id)=>a.push({id,v:id==='gz'&&v>0?-v:v}));
-  const nums=tk.filter(isN);
-  if(!a.some(x=>x.id)&&!hits.length&&nums.length===1&&lastF&&lastF.closest('section').id===tab)a.push({id:lastF.id,v:nums[0].n});
-  return{tab,a};
-}
-
-/* --- Aplicar --- */
-const fx=v=>String(+(+v).toFixed(4)).replace('.',',');
-function lab(x){
-  if(x.tab)return['Pestaña',document.querySelector(`nav button[data-t=${x.tab}]`).textContent];
-  const el=$(x.id),l=x.lb||(el.closest('div').querySelector('label')||{}).textContent||x.id;
-  let v=x.vt||(el.tagName==='SELECT'?([...el.options].find(o=>o.value===x.v)||{}).text||x.v:(typeof x.v==='number'?fx(x.v):x.v));
-  return[l,v];
-}
-function applyAll(a){
-  a.forEach(x=>{
-    if(x.err)return;
-    if(x.tab){document.querySelector(`nav button[data-t=${x.tab}]`).click();return}
-    const el=$(x.id);el.value=String(x.v);
-    el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));
-  });
-}
-
-/* --- Interfaz --- */
-const mic=$('mic'),pan=$('vpan'),vtx=$('vtx'),vls=$('vls'),vnt=$('vnt'),vbt=$('vbt'),vau=$('vau');
-try{vau.checked=localStorage.getItem('cncpro_vauto')==='1'}catch(e){}
-vau.onchange=()=>{try{localStorage.setItem('cncpro_vauto',vau.checked?'1':'0')}catch(e){}};
-let rec=null,busy=false,pend=null,got=false;
-const esc=s=>String(s).replace(/[<&>]/g,c=>({'<':'&lt;','&':'&amp;','>':'&gt;'})[c]);
-const ayuda=t=>'Ejemplo: '+CFG[t].ex+'<br>Toca una casilla y di solo el número para rellenarla. «Ir a roscado» cambia de pestaña. Con la lista en pantalla, di «vale» o «cancelar».';
-function panel(html,list,note,btns){
-  vtx.innerHTML=html;vls.innerHTML=list||'';vnt.innerHTML=note||'';vbt.style.display=btns?'flex':'none';pan.classList.add('on');
-}
-const cierra=()=>{pend=null;pan.classList.remove('on')};
-$('vx').onclick=cierra;$('vno').onclick=cierra;
-$('vok').onclick=()=>{if(pend){applyAll(pend);const p=pend;pend=null;muestra(p,true)}};
-function muestra(a,hecho,txt){
-  const li=a.map(x=>x.err?`<li style="color:var(--ac)">${esc(x.err)}</li>`:(([l,v])=>`<li>${esc(l)} → <b>${esc(v)}</b></li>`)(lab(x))).join('');
-  if(hecho){panel((txt?'«'+esc(txt)+'» · ':'')+'<b>Aplicado</b>',li,'',false);setTimeout(()=>{if(!pend&&!busy)pan.classList.remove('on')},2500)}
-  else panel('«'+esc(txt)+'»<br><b>Comprueba antes de aplicar:</b>',li,'',true);
-}
-function fin(alts){
-  const t0=N(alts[0]).trim();
-  if(pend&&/^(vale|si|ok|okey|aplica|aplicar|confirma|confirmar|correcto|de acuerdo|adelante)\b/.test(t0)){applyAll(pend);const p=pend;pend=null;muestra(p,true);return}
-  if(/^(cancela|cancelar|no|borra|borrar|nada|cierra|cerrar)$/.test(t0)){cierra();return}
-  let best=null;
-  for(const s of alts){const p=plan(s);if(p.a.some(x=>x.id||x.tab)){best={p,s};break}if(!best&&p.a.length)best={p,s}}
-  if(!best||!best.p.a.length){pend=null;panel('«'+esc(alts[0])+'»<br><b>No he entendido ningún dato.</b>','',ayuda(curTab()),false);return}
-  const{p,s}=best;
-  if(vau.checked&&!p.a.some(x=>x.err)){applyAll(p.a);muestra(p.a,true,s)}
-  else{pend=p.a.some(x=>x.id||x.tab)?p.a:null;muestra(p.a,false,s);if(!pend)vbt.style.display='none'}
-}
-function escucha(){
-  if(!SR){panel('<b>Este navegador no permite el dictado.</b>','','Usa Chrome o Edge (Android u ordenador). En iPhone, Safari actualizado o el micrófono del teclado.',false);return}
-  if(busy){rec.stop();return}
-  rec=new SR();rec.lang='es-ES';rec.interimResults=true;rec.maxAlternatives=3;rec.continuous=false;
-  got=false;busy=true;mic.classList.add('rec');
-  panel('<i>Escuchando…</i>','',ayuda(curTab()),false);
-  rec.onresult=e=>{
-    let t='';for(const r of e.results)t+=r[0].transcript;vtx.innerHTML='<i>«'+esc(t)+'»</i>';
-    const r=e.results[e.results.length-1];
-    if(r.isFinal){got=true;fin([...r].map(x=>x.transcript))}
-  };
-  rec.onerror=e=>{got=true;const M={'not-allowed':'Permiso de micrófono denegado. Actívalo en los ajustes del navegador para esta página.','service-not-allowed':'El navegador no permite el dictado en esta página (necesita HTTPS).','no-speech':'No se ha oído nada. Prueba otra vez, más cerca del móvil.','network':'Sin conexión: el dictado necesita Internet.','audio-capture':'No se encuentra el micrófono.','aborted':''};
-    const m=M[e.error]??('Error de dictado: '+e.error);if(m)panel('<b>'+esc(m)+'</b>','','',false);else cierra()};
-  rec.onend=()=>{busy=false;mic.classList.remove('rec');if(!got)panel('<b>No se ha oído nada.</b>','',ayuda(curTab()),false)};
-  try{rec.start()}catch(e){busy=false;mic.classList.remove('rec')}
-}
-mic.onclick=escucha;
-window.VOZ={tokens,plan,applyAll,fin};
-})();
-</script>
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script>
-</body>
-</html>
+</body></html>
