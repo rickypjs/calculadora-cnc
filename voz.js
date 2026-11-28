@@ -220,7 +220,7 @@ try{vau.checked=localStorage.getItem('cncpro_vauto')==='1'}catch(e){}
 vau.onchange=()=>{try{localStorage.setItem('cncpro_vauto',vau.checked?'1':'0')}catch(e){}};
 let pend=null,D=null,buf='',tmr=null,sinIdioma=false,listo=false;
 const esc=s=>String(s).replace(/[<&>]/g,c=>({'<':'&lt;','&':'&amp;','>':'&gt;'})[c]);
-const ayuda=t=>'Ejemplo: '+CFG[t].ex+'<br>Toca una casilla y di solo el número para rellenarla. «Ir a roscado» cambia de pestaña. Con la lista en pantalla, di «vale» o «cancelar».';
+const ayuda=t=>'<b>Toca el micrófono para empezar, habla todo lo que quieras y vuelve a tocarlo para calcular.</b><br>Ejemplo: '+CFG[t].ex+'<br>Toca una casilla y di solo el número para rellenarla. «Ir a roscado» cambia de pestaña. Con la lista en pantalla, di «vale» o «cancelar».';
 function panel(html,list,note,btns){vtx.innerHTML=html;vls.innerHTML=list||'';vnt.innerHTML=note||'';vbt.style.display=btns?'flex':'none';pan.classList.add('on')}
 const cierra=()=>{pend=null;pan.classList.remove('on')};
 $('vx').onclick=cierra;$('vno').onclick=cierra;
@@ -248,11 +248,10 @@ function aviso(code){panel('<b>'+esc(MSG[code]||MSG.upstream_error)+'</b>','',''
 const vigila=ms=>{clearTimeout(tmr);tmr=setTimeout(()=>{if(D&&D.active())D.stop().catch(()=>{})},ms)};
 function conecta(d){
   D=d;listo=true;
-  D.onPartial(({text})=>{if(text){vtx.innerHTML='<i>«'+esc((buf+text).trim())+'»</i>';vigila(4000)}});
-  D.onFinal(({text})=>{buf+=text;vtx.innerHTML='<i>«'+esc(buf.trim())+'»</i>';vigila(1500)});
+  D.onPartial(({text})=>{if(text){vtx.innerHTML='<i>«'+esc((buf+text).trim())+'»</i>'}});
+  D.onFinal(({text})=>{buf+=text;vtx.innerHTML='<i>«'+esc(buf.trim())+'»</i>'});
   D.onState(({state,reason})=>{
     mic.classList.toggle('rec',state!=='idle');
-    if(state==='listening')vigila(8000);
     if(state!=='idle')return;
     clearTimeout(tmr);const t=buf.trim();buf='';
     if(t){fin([t]);return}
@@ -262,17 +261,25 @@ function conecta(d){
   });
 }
 /* Fuera de Claude (GitHub): dictado del navegador (Chrome/Edge) */
-let recSR=null,busySR=false;
+let recSR=null,busySR=false,quiereSR=false,bufSR='',errSR=false;
 function escuchaSR(){
-  if(busySR){recSR.stop();return}
-  recSR=new SR();recSR.lang='es-ES';recSR.interimResults=true;recSR.maxAlternatives=3;recSR.continuous=false;
-  let got=false;busySR=true;mic.classList.add('rec');panel('<i>Escuchando…</i>','',ayuda(curTab()),false);
-  recSR.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;vtx.innerHTML='<i>«'+esc(t)+'»</i>';
-    const r=e.results[e.results.length-1];if(r.isFinal){got=true;fin([...r].map(x=>x.transcript))}};
-  recSR.onerror=e=>{got=true;const M={'not-allowed':'Permiso de micrófono denegado. Actívalo en los ajustes del navegador para esta página.','service-not-allowed':'El navegador no permite el dictado en esta página (necesita HTTPS).','no-speech':'No se ha oído nada. Prueba otra vez, más cerca del móvil.','network':'Sin conexión: el dictado necesita Internet.','audio-capture':'No se encuentra el micrófono.','aborted':''};
-    const m=M[e.error]??('Error de dictado: '+e.error);if(m)panel('<b>'+esc(m)+'</b>','','',false);else cierra()};
-  recSR.onend=()=>{busySR=false;mic.classList.remove('rec');if(!got)panel('<b>No se ha oído nada.</b>','',ayuda(curTab()),false)};
-  try{recSR.start()}catch(e){busySR=false;mic.classList.remove('rec')}
+  if(quiereSR){quiereSR=false;if(recSR)try{recSR.stop()}catch(e){}return}   /* segundo toque: parar y calcular */
+  quiereSR=true;bufSR='';errSR=false;mic.classList.add('rec');
+  panel('<i>Escuchando… toca otra vez el micrófono para calcular.</i>','',ayuda(curTab()),false);
+  arrancaSR();
+}
+function arrancaSR(){
+  recSR=new SR();recSR.lang='es-ES';recSR.interimResults=true;recSR.continuous=true;recSR.maxAlternatives=1;busySR=true;
+  recSR.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)bufSR+=' '+r[0].transcript;else tmp+=r[0].transcript}
+    vtx.innerHTML='<i>«'+esc((bufSR+' '+tmp).trim())+'»</i>'};
+  recSR.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;errSR=true;quiereSR=false;
+    const M={'not-allowed':'Permiso de micrófono denegado. Actívalo en los ajustes del navegador para esta página.','service-not-allowed':'El navegador no permite el dictado en esta página (necesita HTTPS).','network':'Sin conexión: el dictado necesita Internet.','audio-capture':'No se encuentra el micrófono.'};
+    panel('<b>'+esc(M[e.error]||('Error de dictado: '+e.error))+'</b>','','',false)};
+  recSR.onend=()=>{busySR=false;
+    if(quiereSR){try{arrancaSR()}catch(e){quiereSR=false}if(quiereSR)return}   /* el móvil corta en los silencios: seguimos escuchando */
+    mic.classList.remove('rec');if(errSR)return;const t=bufSR.trim();bufSR='';
+    if(t)fin([t]);else panel('<b>No se ha oído nada.</b>','',ayuda(curTab()),false)};
+  try{recSR.start()}catch(e){busySR=false;quiereSR=false;mic.classList.remove('rec')}
 }
 mic.onclick=()=>{
   if(!D&&listo&&SR){escuchaSR();return}
@@ -280,7 +287,7 @@ mic.onclick=()=>{
   if(D.active()){D.stop().catch(()=>{});return}
   buf='';
   const p=D.start(sinIdioma?undefined:{language:'es'});
-  panel('<i>Escuchando…</i>','',ayuda(curTab()),false);
+  panel('<i>Escuchando… toca otra vez el micrófono para calcular.</i>','',ayuda(curTab()),false);
   p.catch(e=>{const c=e&&e.code;if(c==='stopped')return;if(c==='unavailable'&&!sinIdioma){sinIdioma=true;panel('<b>Toca el micrófono otra vez.</b>','','',false);return}aviso(c)});
 };
 (async()=>{let d=null;try{d=window.claude&&typeof window.claude.use==='function'?await window.claude.use('dictation'):null}catch(e){}listo=true;if(d)conecta(d)})();
